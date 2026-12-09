@@ -1,0 +1,2737 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#000000" />
+  <title>DriArhhhh — 车载驾驶评估</title>
+  <style>
+    :root {
+      --bg-pure: #000000;
+      --bg-card: #1C1C1E;
+      --bg-elevated: #2C2C2E;
+      --bg-grouped: #141416;
+      --hairline: rgba(255, 255, 255, 0.08);
+      --label-primary: #FFFFFF;
+      --label-secondary: rgba(235, 235, 245, 0.6);
+      --label-tertiary: rgba(235, 235, 245, 0.34);
+      --ios-green: #30D158;
+      --ios-red: #FF453A;
+      --ios-orange: #FF9F0A;
+      --ios-yellow: #FFD60A;
+      --ios-blue: #0A84FF;
+      --ios-teal: #64D2FF;
+      --ios-indigo: #5E5CE6;
+      --radius-card: 20px;
+      --radius-pill: 9999px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-pure);
+      color: var(--label-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior: none;
+      min-height: 100dvh;
+    }
+
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+      font-family: var(--font-sans);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    /* Layout Shell */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      max-width: 520px;
+      margin: 0 auto;
+      padding-top: calc(var(--safe-top) + 10px);
+      padding-bottom: calc(var(--safe-bottom) + 104px);
+      padding-left: 16px;
+      padding-right: 16px;
+      gap: 12px;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      height: 44px;
+      padding: 0 2px;
+      position: sticky;
+      top: calc(var(--safe-top) + 6px);
+      z-index: 20;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 16px;
+    }
+
+    .top-time {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--label-primary);
+      padding-left: 8px;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 0.5px solid var(--hairline);
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--label-tertiary);
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .status-dot.calibrating {
+      background: var(--ios-orange);
+      animation: pulseDot 0.7s infinite alternate ease-in-out;
+    }
+
+    .status-dot.recording {
+      background: var(--ios-green);
+      animation: pulseDot 1.2s infinite alternate ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      from { opacity: 0.45; transform: scale(0.88); }
+      to { opacity: 1; transform: scale(1.15); }
+    }
+
+    .top-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      padding-right: 4px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 0.5px solid var(--hairline);
+      color: var(--label-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+      background: var(--bg-elevated);
+    }
+
+    /* Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      border: 0.5px solid var(--hairline);
+      position: relative;
+      overflow: hidden;
+      transition: background-color 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .card.span-2 {
+      grid-column: span 2;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--label-secondary);
+      letter-spacing: 0.01em;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg-elevated);
+      color: var(--label-secondary);
+    }
+
+    .badge.green { background: rgba(48, 209, 88, 0.16); color: var(--ios-green); }
+    .badge.blue { background: rgba(10, 132, 255, 0.16); color: var(--ios-teal); }
+    .badge.orange { background: rgba(255, 159, 10, 0.16); color: var(--ios-orange); }
+    .badge.red { background: rgba(255, 69, 58, 0.18); color: var(--ios-red); }
+
+    /* Score & Fuel Card */
+    .score-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .score-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .score-num {
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--ios-green);
+      transition: color 0.25s ease;
+    }
+
+    .score-unit {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--label-tertiary);
+    }
+
+    .score-bar-track {
+      width: 100%;
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .score-bar-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: var(--radius-pill);
+      background: var(--ios-green);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .sub-metric {
+      font-size: 12px;
+      color: var(--label-secondary);
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Speed & Distance Card */
+    .speed-num {
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--label-primary);
+    }
+
+    .speed-unit {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--label-secondary);
+    }
+
+    .telemetry-pills {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mini-stat {
+      background: var(--bg-elevated);
+      border-radius: 10px;
+      padding: 6px 8px;
+      flex: 1;
+      min-width: 64px;
+    }
+
+    .mini-stat-label {
+      font-size: 10px;
+      color: var(--label-tertiary);
+      margin-bottom: 2px;
+    }
+
+    .mini-stat-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--label-primary);
+    }
+
+    /* Live Event Banner */
+    .alert-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 0.5px solid var(--hairline);
+      border-radius: 16px;
+      padding: 11px 14px;
+      min-height: 44px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .alert-strip.flash-warn {
+      background: rgba(255, 159, 10, 0.22);
+      border-color: rgba(255, 159, 10, 0.55);
+    }
+
+    .alert-strip.flash-danger {
+      background: rgba(255, 69, 58, 0.24);
+      border-color: rgba(255, 69, 58, 0.65);
+    }
+
+    .alert-strip.flash-cal {
+      background: rgba(10, 132, 255, 0.18);
+      border-color: rgba(10, 132, 255, 0.45);
+    }
+
+    .alert-text {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--label-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .alert-strip.flash-warn .alert-text,
+    .alert-strip.flash-danger .alert-text,
+    .alert-strip.flash-cal .alert-text {
+      color: var(--label-primary);
+      font-weight: 600;
+    }
+
+    .oled-quick-chip {
+      border: none;
+      background: var(--bg-elevated);
+      color: var(--label-secondary);
+      border-radius: var(--radius-pill);
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .oled-quick-chip:active {
+      transform: scale(0.94);
+    }
+
+    /* G-G Friction Circle & Axis Bars */
+    .gg-card-layout {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    @media (max-width: 370px) {
+      .gg-card-layout {
+        grid-template-columns: 138px 1fr;
+        gap: 10px;
+      }
+    }
+
+    .gg-canvas-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #ggCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .g-bars-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .g-axis-block {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .g-axis-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+    }
+
+    .g-axis-name {
+      color: var(--label-secondary);
+      font-weight: 500;
+    }
+
+    .g-axis-num {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--label-primary);
+    }
+
+    .bi-bar-track {
+      position: relative;
+      height: 8px;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .bi-bar-center {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1.5px;
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+
+    .bi-bar-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      left: 50%;
+      border-radius: var(--radius-pill);
+      background: var(--ios-green);
+      transition: background-color 0.15s ease;
+    }
+
+    .g-axis-hints {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--label-tertiary);
+    }
+
+    /* 4-Event Counters Grid */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .event-tile {
+      background: var(--bg-card);
+      border: 0.5px solid var(--hairline);
+      border-radius: 18px;
+      padding: 12px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .event-tile.hit {
+      transform: scale(1.04);
+      background: rgba(255, 69, 58, 0.22);
+      border-color: rgba(255, 69, 58, 0.65);
+    }
+
+    .event-tile.hit-warn {
+      transform: scale(1.04);
+      background: rgba(255, 159, 10, 0.22);
+      border-color: rgba(255, 159, 10, 0.65);
+    }
+
+    .event-count {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--label-primary);
+    }
+
+    .event-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--label-secondary);
+      white-space: nowrap;
+    }
+
+    .event-sub {
+      font-size: 10px;
+      color: var(--label-tertiary);
+    }
+
+    /* Bottom Dock */
+    .bottom-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 25;
+      padding: 12px 16px calc(var(--safe-bottom) + 14px);
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.96) 65%, rgba(0, 0, 0, 0));
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .dock-inner {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .master-btn {
+      flex: 1;
+      height: 58px;
+      border-radius: 20px;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.2s ease;
+    }
+
+    .master-btn:active {
+      transform: scale(0.97);
+    }
+
+    .master-btn.start {
+      background: var(--ios-green);
+      color: #000000;
+    }
+
+    .master-btn.stop {
+      background: var(--ios-red);
+      color: #FFFFFF;
+    }
+
+    .master-btn.calibrating {
+      background: var(--ios-orange);
+      color: #000000;
+    }
+
+    .secondary-dock-btn {
+      height: 58px;
+      padding: 0 16px;
+      border-radius: 20px;
+      border: 0.5px solid var(--hairline);
+      background: var(--bg-card);
+      color: var(--label-primary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease;
+    }
+
+    .secondary-dock-btn:active {
+      transform: scale(0.96);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Fullscreen OLED Pseudo-Screen-Off Overlay */
+    .oled-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      cursor: pointer;
+    }
+
+    .oled-time {
+      font-size: 56px;
+      font-weight: 200;
+      color: rgba(255, 255, 255, 0.24);
+      letter-spacing: -0.03em;
+    }
+
+    .oled-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.22);
+    }
+
+    .oled-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(48, 209, 88, 0.38);
+    }
+
+    .oled-dot.idle {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .oled-hint {
+      position: absolute;
+      bottom: calc(var(--safe-bottom) + 32px);
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.16);
+    }
+
+    /* iOS Sheet / Modal (Settings & Post-Trip Report) */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92dvh;
+      background: #121214;
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      border-top: 0.5px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 16px calc(var(--safe-bottom) + 20px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      transform: translateY(28px);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sheet-backdrop.open .sheet-panel {
+      transform: translateY(0);
+    }
+
+    .sheet-grabber {
+      width: 38px;
+      height: 5px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.22);
+      margin: 0 auto 4px;
+      flex-shrink: 0;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 2px 4px;
+    }
+
+    .sheet-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .sheet-close-btn {
+      border: none;
+      background: var(--bg-elevated);
+      color: var(--label-primary);
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Settings List Items */
+    .ios-group {
+      background: var(--bg-card);
+      border-radius: 18px;
+      border: 0.5px solid var(--hairline);
+      overflow: hidden;
+    }
+
+    .ios-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 0.5px solid var(--hairline);
+    }
+
+    .ios-row:last-child {
+      border-bottom: none;
+    }
+
+    .ios-row-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--label-primary);
+    }
+
+    .ios-row-desc {
+      font-size: 12px;
+      color: var(--label-secondary);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    .ios-btn-row {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--ios-blue);
+      font-size: 15px;
+      font-weight: 600;
+      text-align: left;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ios-input-wrap {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ios-input {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 0.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--label-primary);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .ios-input:focus {
+      border-color: var(--ios-blue);
+    }
+
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .pill-action-btn {
+      height: 44px;
+      border-radius: 14px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .pill-action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .pill-action-btn.primary {
+      background: var(--ios-blue);
+      color: #FFFFFF;
+    }
+
+    .pill-action-btn.surface {
+      background: var(--bg-elevated);
+      color: var(--label-primary);
+    }
+
+    .pill-action-btn.green {
+      background: var(--ios-green);
+      color: #000000;
+    }
+
+    /* iOS Toggle Switch */
+    .ios-switch {
+      position: relative;
+      width: 51px;
+      height: 31px;
+      flex-shrink: 0;
+    }
+
+    .ios-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .ios-slider {
+      position: absolute;
+      inset: 0;
+      background: #39393D;
+      border-radius: var(--radius-pill);
+      transition: background-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .ios-slider::before {
+      content: "";
+      position: absolute;
+      width: 27px;
+      height: 27px;
+      left: 2px;
+      top: 2px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ios-switch input:checked + .ios-slider {
+      background: var(--ios-green);
+    }
+
+    .ios-switch input:checked + .ios-slider::before {
+      transform: translateX(20px);
+    }
+
+    /* Report Styles */
+    .report-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .report-stat-card {
+      background: var(--bg-card);
+      border-radius: 18px;
+      padding: 14px;
+      border: 0.5px solid var(--hairline);
+    }
+
+    .report-stat-label {
+      font-size: 12px;
+      color: var(--label-secondary);
+      margin-bottom: 4px;
+    }
+
+    .report-stat-val {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--label-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .report-scatter-wrap {
+      width: 100%;
+      max-width: 250px;
+      aspect-ratio: 1 / 1;
+      margin: 6px auto 0;
+    }
+
+    #reportScatterCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .ai-box {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.9);
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    .ai-box h4 {
+      margin: 10px 0 4px;
+      font-size: 14px;
+      color: var(--ios-teal);
+    }
+
+    .ai-box ul {
+      margin: 4px 0 8px;
+      padding-left: 18px;
+    }
+
+    .ai-box li {
+      margin-bottom: 4px;
+    }
+
+    .ai-box p {
+      margin: 0 0 8px;
+    }
+
+    .ai-loading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--label-secondary);
+      font-size: 14px;
+      padding: 8px 0;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      border-top-color: var(--ios-blue);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 60px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(44, 44, 46, 0.95);
+      color: #FFFFFF;
+      border: 0.5px solid rgba(255, 255, 255, 0.16);
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Top Bar: Left Local Time | Center Capsule Trip Timer | Right Settings -->
+    <header class="top-bar">
+      <div class="top-time tabular" id="localTimeDisplay">--:--</div>
+
+      <div class="timer-pill" id="timerPill">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="tabular" id="tripTimerDisplay">00:00:00</span>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="openSettingsBtn" aria-label="设置" title="设置">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Live Status & Quick OLED Strip -->
+    <div class="alert-strip" id="alertStrip">
+      <span class="alert-text" id="alertText">待命 · 固定手机后点击下方开始行程</span>
+      <button class="oled-quick-chip" id="quickOledBtn" type="button" title="切换 OLED 省电暗屏模式">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        暗屏
+      </button>
+    </div>
+
+    <!-- Bento Grid -->
+    <main class="bento-grid">
+      <!-- Card 1: Smoothness Score & Fuel Rating -->
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">丝滑度评分</span>
+          <span class="badge green" id="fuelBadge">极省</span>
+        </div>
+        <div class="score-card-body">
+          <div class="score-value-row">
+            <span class="score-num tabular" id="scoreValue">100</span>
+            <span class="score-unit">/ 100</span>
+          </div>
+          <div class="score-bar-track">
+            <div class="score-bar-fill" id="scoreBarFill"></div>
+          </div>
+          <div class="sub-metric">
+            <span>无效能耗</span>
+            <span class="tabular" id="energyWasteValue">0.0%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 2: GPS Speed & Mileage -->
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">实时车速</span>
+          <span class="badge" id="gpsBadge">GPS 待机</span>
+        </div>
+        <div>
+          <div class="score-value-row">
+            <span class="speed-num tabular" id="speedValue">0</span>
+            <span class="speed-unit">km/h</span>
+          </div>
+          <div class="telemetry-pills">
+            <div class="mini-stat">
+              <div class="mini-stat-label">里程</div>
+              <div class="mini-stat-val tabular" id="distanceValue">0.00 km</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">极速</div>
+              <div class="mini-stat-val tabular" id="maxSpeedValue">0 km/h</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 3: G-G Friction Circle & Axis Bars -->
+      <section class="card span-2">
+        <div class="card-header">
+          <span class="card-title">G-G 摩擦圆 &amp; 车辆三轴投影</span>
+          <span class="badge tabular" id="peakGBadge">峰值 0.00g</span>
+        </div>
+        <div class="gg-card-layout">
+          <div class="gg-canvas-wrap">
+            <canvas id="ggCanvas"></canvas>
+          </div>
+          <div class="g-bars-col">
+            <div class="g-axis-block">
+              <div class="g-axis-head">
+                <span class="g-axis-name">纵向 (加速/刹车)</span>
+                <span class="g-axis-num tabular" id="lonGValue">+0.00g</span>
+              </div>
+              <div class="bi-bar-track">
+                <div class="bi-bar-center"></div>
+                <div class="bi-bar-fill" id="lonBarFill"></div>
+              </div>
+              <div class="g-axis-hints">
+                <span>急刹 -0.35g</span>
+                <span>急加 +0.35g</span>
+              </div>
+            </div>
+
+            <div class="g-axis-block">
+              <div class="g-axis-head">
+                <span class="g-axis-name">横向 (左/右转弯)</span>
+                <span class="g-axis-num tabular" id="latGValue">+0.00g</span>
+              </div>
+              <div class="bi-bar-track">
+                <div class="bi-bar-center"></div>
+                <div class="bi-bar-fill" id="latBarFill"></div>
+              </div>
+              <div class="g-axis-hints">
+                <span>左 -0.40g</span>
+                <span>右 +0.40g</span>
+              </div>
+            </div>
+
+            <div class="g-axis-block">
+              <div class="g-axis-head">
+                <span class="g-axis-name">垂向颠簸 / 过坎</span>
+                <span class="g-axis-num tabular"><span id="vertGValue">0.00g</span> · <span id="bumpCountInline">0</span>次</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 4: 4-Event State Machine Counters -->
+      <section class="span-2">
+        <div class="events-grid">
+          <div class="event-tile" id="tileAccel">
+            <span class="event-count tabular" id="countAccel">0</span>
+            <span class="event-label">急加速</span>
+            <span class="event-sub">&gt;0.35g</span>
+          </div>
+          <div class="event-tile" id="tileBrake">
+            <span class="event-count tabular" id="countBrake">0</span>
+            <span class="event-label">急刹车</span>
+            <span class="event-sub">&lt;-0.35g</span>
+          </div>
+          <div class="event-tile" id="tileTurn">
+            <span class="event-count tabular" id="countTurn">0</span>
+            <span class="event-label">急转弯</span>
+            <span class="event-sub">&gt;0.40g</span>
+          </div>
+          <div class="event-tile" id="tileHesitate">
+            <span class="event-count tabular" id="countHesitate">0</span>
+            <span class="event-label">犹豫操作</span>
+            <span class="event-sub">2.5s加转刹</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Bottom Fixed Master On/Off Switch -->
+  <div class="bottom-dock">
+    <div class="dock-inner">
+      <button class="master-btn start" id="masterToggleBtn" type="button">
+        <span id="masterBtnLabel">开始行程</span>
+      </button>
+      <button class="secondary-dock-btn hidden" id="openLastReportBtn" type="button">
+        上次复盘
+      </button>
+    </div>
+  </div>
+
+  <!-- OLED Pseudo-Screen-Off Mode Overlay -->
+  <div class="oled-overlay hidden" id="oledOverlay" role="button" aria-label="点击屏幕恢复仪表盘">
+    <div class="oled-time tabular" id="oledLocalTime">--:--</div>
+    <div class="oled-status">
+      <span class="oled-dot" id="oledStatusDot"></span>
+      <span class="tabular" id="oledTimerDisplay">00:00:00</span>
+      <span id="oledStateLabel">采集中</span>
+    </div>
+    <div class="oled-hint">轻触屏幕任意位置恢复完整仪表盘</div>
+  </div>
+
+  <!-- Settings Modal Sheet -->
+  <div class="sheet-backdrop" id="settingsSheet" aria-hidden="true">
+    <div class="sheet-panel" role="dialog" aria-label="设置">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-header">
+        <span class="sheet-title">设置与省电</span>
+        <button class="sheet-close-btn" id="closeSettingsBtn" type="button">完成</button>
+      </div>
+
+      <div class="ios-group">
+        <button class="ios-btn-row" id="settingsOledBtn" type="button">
+          <span>
+            <div class="ios-row-title">切换纯黑 OLED 伪息屏省电模式</div>
+            <div class="ios-row-desc">纯黑 #000000 遮罩并暂停 Canvas 渲染，保持前台传感器持续采集</div>
+          </span>
+          <span style="color: var(--ios-blue); font-size: 14px;">开启 ›</span>
+        </button>
+      </div>
+
+      <div class="ios-group">
+        <div class="ios-row">
+          <div>
+            <div class="ios-row-title">模拟驾驶测试模式</div>
+            <div class="ios-row-desc">无真实传感器或室内调试时，注入逼真加减速/转弯/犹豫信号</div>
+          </div>
+          <label class="ios-switch">
+            <input type="checkbox" id="demoModeToggle" />
+            <span class="ios-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="ios-group">
+        <div class="ios-input-wrap">
+          <div>
+            <div class="ios-row-title">Gemini AI 教练 API Key</div>
+            <div class="ios-row-desc">来自 Google AI Studio，仅保存在本地浏览器 localStorage。结束行程后将自动调用 gemini-2.5-flash 生成诊断。</div>
+          </div>
+          <input
+            type="password"
+            class="ios-input"
+            id="geminiKeyInput"
+            placeholder="AIza..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <div class="btn-row-2">
+            <button class="pill-action-btn primary" id="saveGeminiKeyBtn" type="button">保存 Key</button>
+            <button class="pill-action-btn surface" id="clearGeminiKeyBtn" type="button">清除</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post-Trip Report Modal Sheet -->
+  <div class="sheet-backdrop" id="reportSheet" aria-hidden="true">
+    <div class="sheet-panel" role="dialog" aria-label="行程复盘报告">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-header">
+        <span class="sheet-title">行程驾驶复盘</span>
+        <button class="sheet-close-btn" id="closeReportBtn" type="button">关闭</button>
+      </div>
+
+      <!-- Summary Bento Grid -->
+      <div class="report-hero">
+        <div class="report-stat-card">
+          <div class="report-stat-label">丝滑度总分</div>
+          <div class="report-stat-val tabular" id="repScore">--</div>
+          <div style="margin-top: 6px;"><span class="badge green" id="repFuelBadge">--</span></div>
+        </div>
+        <div class="report-stat-card">
+          <div class="report-stat-label">行驶时长 / 里程</div>
+          <div class="report-stat-val tabular" id="repDuration" style="font-size: 20px;">00:00:00</div>
+          <div class="ios-row-desc tabular" id="repDistance">0.00 km</div>
+        </div>
+        <div class="report-stat-card">
+          <div class="report-stat-label">平均 / 最高车速</div>
+          <div class="report-stat-val tabular" id="repSpeeds" style="font-size: 20px;">0 / 0 <span style="font-size:12px;color:var(--label-secondary)">km/h</span></div>
+        </div>
+        <div class="report-stat-card">
+          <div class="report-stat-label">无效能量损耗</div>
+          <div class="report-stat-val tabular" id="repWaste" style="font-size: 20px;">0.0%</div>
+          <div class="ios-row-desc tabular" id="repBumps">过坎/颠簸 0 次</div>
+        </div>
+      </div>
+
+      <!-- 4 Action Counts in Report -->
+      <div class="events-grid">
+        <div class="event-tile">
+          <span class="event-count tabular" id="repAccel">0</span>
+          <span class="event-label">急加速</span>
+        </div>
+        <div class="event-tile">
+          <span class="event-count tabular" id="repBrake">0</span>
+          <span class="event-label">急刹车</span>
+        </div>
+        <div class="event-tile">
+          <span class="event-count tabular" id="repTurn">0</span>
+          <span class="event-label">急转弯</span>
+        </div>
+        <div class="event-tile">
+          <span class="event-count tabular" id="repHesitate">0</span>
+          <span class="event-label">犹豫操作</span>
+        </div>
+      </div>
+
+      <!-- G-Force Distribution Scatter Plot -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">G 值分布散点图 (横向 × 纵向)</span>
+          <span class="badge tabular" id="repSampleCount">0 点</span>
+        </div>
+        <div class="report-scatter-wrap">
+          <canvas id="reportScatterCanvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Gemini AI Coach / Commentary -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Gemini AI 驾驶教练诊断</span>
+          <span class="badge blue" id="aiModelBadge">gemini-2.5-flash</span>
+        </div>
+        <div class="ai-box" id="aiAnalysisBox">
+          <p style="color: var(--label-secondary);">准备分析本次行程...</p>
+        </div>
+      </div>
+
+      <!-- Export & Copy Buttons -->
+      <div class="btn-row-2">
+        <button class="pill-action-btn surface" id="exportJsonBtn" type="button">导出 JSON 数据</button>
+        <button class="pill-action-btn primary" id="copyReportBtn" type="button">一键复制分析文本</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const G_CONST = 9.80665;
+      const STORAGE_API_KEY = "driarhhhh_gemini_api_key";
+      const STORAGE_DEMO_KEY = "driarhhhh_demo_mode";
+
+      // Thresholds & State-machine tuning
+      const CFG = {
+        calibDurationMs: 1000,
+        lpfTauSec: 0.085,          // Low-pass filter time constant (~1.9 Hz cutoff)
+        bumpTauSec: 0.025,         // Vertical impulse filter
+        threshAccelG: 0.35,        // Harsh acceleration (> +0.35g)
+        threshBrakeG: -0.35,       // Harsh braking (< -0.35g)
+        threshTurnG: 0.40,         // Sharp cornering (|lat| > 0.40g)
+        threshBumpG: 0.42,         // Vertical bump (|vert| > 0.42g)
+        hystReleaseRatio: 0.62,
+        minEventHoldMs: 110,
+        eventCooldownMs: 1500,
+        hesitateWindowMs: 2500,    // 2.5s window: accel -> brake
+        hesitateAccelTrigG: 0.16,  // Noticeable push before braking
+        hesitateBrakeTrigG: -0.22, // Noticeable brake within 2.5s
+        hesitateCooldownMs: 3000,
+        maxScatterPoints: 2500,
+        maxRawLogPoints: 9000
+      };
+
+      // DOM Elements
+      const el = {
+        localTime: document.getElementById("localTimeDisplay"),
+        tripTimer: document.getElementById("tripTimerDisplay"),
+        statusDot: document.getElementById("statusDot"),
+        openSettingsBtn: document.getElementById("openSettingsBtn"),
+        alertStrip: document.getElementById("alertStrip"),
+        alertText: document.getElementById("alertText"),
+        quickOledBtn: document.getElementById("quickOledBtn"),
+
+        scoreValue: document.getElementById("scoreValue"),
+        scoreBarFill: document.getElementById("scoreBarFill"),
+        fuelBadge: document.getElementById("fuelBadge"),
+        energyWasteValue: document.getElementById("energyWasteValue"),
+
+        speedValue: document.getElementById("speedValue"),
+        gpsBadge: document.getElementById("gpsBadge"),
+        distanceValue: document.getElementById("distanceValue"),
+        maxSpeedValue: document.getElementById("maxSpeedValue"),
+
+        ggCanvas: document.getElementById("ggCanvas"),
+        peakGBadge: document.getElementById("peakGBadge"),
+        lonGValue: document.getElementById("lonGValue"),
+        latGValue: document.getElementById("latGValue"),
+        vertGValue: document.getElementById("vertGValue"),
+        bumpCountInline: document.getElementById("bumpCountInline"),
+        lonBarFill: document.getElementById("lonBarFill"),
+        latBarFill: document.getElementById("latBarFill"),
+
+        countAccel: document.getElementById("countAccel"),
+        countBrake: document.getElementById("countBrake"),
+        countTurn: document.getElementById("countTurn"),
+        countHesitate: document.getElementById("countHesitate"),
+        tileAccel: document.getElementById("tileAccel"),
+        tileBrake: document.getElementById("tileBrake"),
+        tileTurn: document.getElementById("tileTurn"),
+        tileHesitate: document.getElementById("tileHesitate"),
+
+        masterBtn: document.getElementById("masterToggleBtn"),
+        masterBtnLabel: document.getElementById("masterBtnLabel"),
+        openLastReportBtn: document.getElementById("openLastReportBtn"),
+
+        oledOverlay: document.getElementById("oledOverlay"),
+        oledLocalTime: document.getElementById("oledLocalTime"),
+        oledStatusDot: document.getElementById("oledStatusDot"),
+        oledTimerDisplay: document.getElementById("oledTimerDisplay"),
+        oledStateLabel: document.getElementById("oledStateLabel"),
+
+        settingsSheet: document.getElementById("settingsSheet"),
+        closeSettingsBtn: document.getElementById("closeSettingsBtn"),
+        settingsOledBtn: document.getElementById("settingsOledBtn"),
+        demoModeToggle: document.getElementById("demoModeToggle"),
+        geminiKeyInput: document.getElementById("geminiKeyInput"),
+        saveGeminiKeyBtn: document.getElementById("saveGeminiKeyBtn"),
+        clearGeminiKeyBtn: document.getElementById("clearGeminiKeyBtn"),
+
+        reportSheet: document.getElementById("reportSheet"),
+        closeReportBtn: document.getElementById("closeReportBtn"),
+        repScore: document.getElementById("repScore"),
+        repFuelBadge: document.getElementById("repFuelBadge"),
+        repDuration: document.getElementById("repDuration"),
+        repDistance: document.getElementById("repDistance"),
+        repSpeeds: document.getElementById("repSpeeds"),
+        repWaste: document.getElementById("repWaste"),
+        repBumps: document.getElementById("repBumps"),
+        repAccel: document.getElementById("repAccel"),
+        repBrake: document.getElementById("repBrake"),
+        repTurn: document.getElementById("repTurn"),
+        repHesitate: document.getElementById("repHesitate"),
+        repSampleCount: document.getElementById("repSampleCount"),
+        reportScatterCanvas: document.getElementById("reportScatterCanvas"),
+        aiModelBadge: document.getElementById("aiModelBadge"),
+        aiAnalysisBox: document.getElementById("aiAnalysisBox"),
+        exportJsonBtn: document.getElementById("exportJsonBtn"),
+        copyReportBtn: document.getElementById("copyReportBtn"),
+
+        toast: document.getElementById("toast")
+      };
+
+      // App Runtime State
+      const state = {
+        phase: "IDLE", // IDLE | CALIBRATING | RECORDING
+        isOledMode: false,
+        demoMode: localStorage.getItem(STORAGE_DEMO_KEY) === "1",
+        wakeLock: null,
+        geoWatchId: null,
+        motionAttached: false,
+        orientationAttached: false,
+        demoIntervalId: null,
+        rafId: null,
+        timerIntervalId: null,
+        flashTimeoutId: null,
+
+        tripStartMs: 0,
+        calibStartMs: 0,
+        calibSamples: [],
+        basis: null, // { uLat, uLon, uVert, gRaw, gMag }
+
+        // Filtering state
+        lastMotionMs: 0,
+        filtLonG: 0,
+        filtLatG: 0,
+        filtVertG: 0,
+        trail: [], // recent { lat, lon, t }
+
+        // Event state machine
+        detectors: {
+          accel: { active: false, aboveSince: 0, cooldownUntil: 0, peak: 0 },
+          brake: { active: false, aboveSince: 0, cooldownUntil: 0, peak: 0 },
+          turn: { active: false, aboveSince: 0, cooldownUntil: 0, peak: 0 },
+          bump: { active: false, aboveSince: 0, cooldownUntil: 0, peak: 0 }
+        },
+        hesitation: {
+          accelPulseAt: 0,
+          accelPulsePeak: 0,
+          accelActiveSince: 0,
+          brakeActiveSince: 0,
+          cooldownUntil: 0
+        },
+
+        // Telemetry & Aggregates
+        counts: { accel: 0, brake: 0, turn: 0, hesitate: 0, bump: 0 },
+        eventsLog: [],
+        scatterPoints: [],
+        rawLog: [],
+        lastRawLogMs: 0,
+
+        peakG: 0,
+        wastedEnergyIntegral: 0, // integral of excess |lon| + 0.5*|lat| squared * dt
+        totalActiveSec: 0,
+        smoothnessScore: 100,
+        fuelRating: "极省",
+
+        // GPS
+        currentSpeedKmh: 0,
+        maxSpeedKmh: 0,
+        speedSamplesSum: 0,
+        speedSamplesCount: 0,
+        distanceKm: 0,
+        lastGpsPos: null,
+        gpsAccuracyM: null,
+
+        // Latest Orientation snapshot
+        orientation: { alpha: null, beta: null, gamma: null },
+
+        // Last completed report
+        lastReport: null,
+        latestAnalysisText: ""
+      };
+
+      // Vector Helpers
+      const vec = {
+        add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]],
+        sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+        scale: (a, s) => [a[0] * s, a[1] * s, a[2] * s],
+        dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+        cross: (a, b) => [
+          a[1] * b[2] - a[2] * b[1],
+          a[2] * b[0] - a[0] * b[2],
+          a[0] * b[1] - a[1] * b[0]
+        ],
+        norm: (a) => Math.hypot(a[0], a[1], a[2]),
+        normalize: (a) => {
+          const n = Math.hypot(a[0], a[1], a[2]);
+          return n > 1e-6 ? [a[0] / n, a[1] / n, a[2] / n] : [0, 0, 1];
+        }
+      };
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add("show");
+        clearTimeout(showToast._tid);
+        showToast._tid = setTimeout(() => el.toast.classList.remove("show"), 2200);
+      }
+
+      function formatDuration(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+        const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+        const s = String(totalSec % 60).padStart(2, "0");
+        return `${h}:${m}:${s}`;
+      }
+
+      function updateLocalClock() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        const txt = `${hh}:${mm}`;
+        el.localTime.textContent = txt;
+        el.oledLocalTime.textContent = txt;
+      }
+
+      function updateTimerDisplay() {
+        if (state.phase === "IDLE") {
+          el.tripTimer.textContent = "00:00:00";
+          el.oledTimerDisplay.textContent = "00:00:00";
+          return;
+        }
+        const elapsed = Date.now() - state.tripStartMs;
+        const formatted = formatDuration(elapsed);
+        el.tripTimer.textContent = formatted;
+        el.oledTimerDisplay.textContent = formatted;
+      }
+
+      // 1-Second Gravity Calibration -> Orthonormal Vehicle Basis
+      function buildVehicleBasis(samples) {
+        if (!samples.length) {
+          return {
+            gRaw: [0, 0, -G_CONST],
+            gMag: G_CONST,
+            uVert: [0, 0, -1],
+            uLon: [0, 1, 0],
+            uLat: [1, 0, 0]
+          };
+        }
+        let sum = [0, 0, 0];
+        for (const s of samples) {
+          sum = vec.add(sum, s);
+        }
+        const gRaw = vec.scale(sum, 1 / samples.length);
+        const gMag = vec.norm(gRaw) || G_CONST;
+        const uVert = vec.normalize(gRaw);
+
+        // Phone -Z points into windshield when mounted upright facing driver;
+        // fallback to +Y when lying nearly flat on console.
+        const negZ = [0, 0, -1];
+        let lonProj = vec.sub(negZ, vec.scale(uVert, vec.dot(negZ, uVert)));
+        if (vec.norm(lonProj) < 0.28) {
+          const posY = [0, 1, 0];
+          lonProj = vec.sub(posY, vec.scale(uVert, vec.dot(posY, uVert)));
+        }
+        const uLon = vec.normalize(lonProj);
+        const uLat = vec.normalize(vec.cross(uLon, uVert));
+
+        return { gRaw, gMag, uVert, uLon, uLat };
+      }
+
+      function resetTripState() {
+        state.calibSamples = [];
+        state.basis = null;
+        state.lastMotionMs = 0;
+        state.filtLonG = 0;
+        state.filtLatG = 0;
+        state.filtVertG = 0;
+        state.trail = [];
+
+        for (const k of Object.keys(state.detectors)) {
+          state.detectors[k] = { active: false, aboveSince: 0, cooldownUntil: 0, peak: 0 };
+        }
+        state.hesitation = {
+          accelPulseAt: 0,
+          accelPulsePeak: 0,
+          accelActiveSince: 0,
+          brakeActiveSince: 0,
+          cooldownUntil: 0
+        };
+
+        state.counts = { accel: 0, brake: 0, turn: 0, hesitate: 0, bump: 0 };
+        state.eventsLog = [];
+        state.scatterPoints = [];
+        state.rawLog = [];
+        state.lastRawLogMs = 0;
+
+        state.peakG = 0;
+        state.wastedEnergyIntegral = 0;
+        state.totalActiveSec = 0;
+        state.smoothnessScore = 100;
+        state.fuelRating = "极省";
+
+        state.currentSpeedKmh = 0;
+        state.maxSpeedKmh = 0;
+        state.speedSamplesSum = 0;
+        state.speedSamplesCount = 0;
+        state.distanceKm = 0;
+        state.lastGpsPos = null;
+        state.gpsAccuracyM = null;
+
+        renderDashboardValues();
+      }
+
+      function getFuelInfo(score) {
+        if (score >= 88) return { label: "极省", cls: "green", color: "#30D158" };
+        if (score >= 72) return { label: "正常", cls: "blue", color: "#64D2FF" };
+        if (score >= 52) return { label: "偏高", cls: "orange", color: "#FF9F0A" };
+        return { label: "油老虎", cls: "red", color: "#FF453A" };
+      }
+
+      function recomputeScoreAndFuel() {
+        // Weighted discrete maneuver penalties + kinetic energy waste density
+        const discretePenalty =
+          state.counts.accel * 5.0 +
+          state.counts.brake * 6.0 +
+          state.counts.turn * 4.5 +
+          state.counts.hesitate * 8.0 +
+          state.counts.bump * 0.8;
+
+        const durationFactor = Math.max(1, state.totalActiveSec / 180); // gentle normalization over longer clean drives
+        const adjustedEventPenalty = discretePenalty / Math.pow(durationFactor, 0.45);
+
+        const wasteDensity = state.totalActiveSec > 2
+          ? (state.wastedEnergyIntegral / state.totalActiveSec) * 260
+          : 0;
+
+        const rawScore = 100 - adjustedEventPenalty - Math.min(35, wasteDensity);
+        state.smoothnessScore = Math.round(clamp(rawScore, 0, 100));
+        state.fuelRating = getFuelInfo(state.smoothnessScore).label;
+      }
+
+      function triggerAlertFlash(message, level, tileEl) {
+        el.alertText.textContent = message;
+        el.alertStrip.classList.remove("flash-warn", "flash-danger", "flash-cal");
+        void el.alertStrip.offsetWidth;
+        el.alertStrip.classList.add(level === "danger" ? "flash-danger" : level === "cal" ? "flash-cal" : "flash-warn");
+
+        clearTimeout(state.flashTimeoutId);
+        state.flashTimeoutId = setTimeout(() => {
+          el.alertStrip.classList.remove("flash-warn", "flash-danger", "flash-cal");
+          if (state.phase === "RECORDING") {
+            el.alertText.textContent = "记录中 · 实时平滑监测驾驶姿态与能耗";
+          }
+        }, 2200);
+
+        if (tileEl) {
+          const hitCls = level === "warn" ? "hit-warn" : "hit";
+          tileEl.classList.remove("hit", "hit-warn");
+          void tileEl.offsetWidth;
+          tileEl.classList.add(hitCls);
+          setTimeout(() => tileEl.classList.remove("hit", "hit-warn"), 650);
+        }
+      }
+
+      function recordEvent(type, valueG, label, level, tileEl) {
+        state.counts[type] += 1;
+        state.eventsLog.push({
+          t: Date.now() - state.tripStartMs,
+          type,
+          valueG: Number(valueG.toFixed(3)),
+          speedKmh: Math.round(state.currentSpeedKmh)
+        });
+        triggerAlertFlash(label, level, tileEl);
+      }
+
+      function processVehicleAcceleration(lonG, latG, vertG, nowMs) {
+        const dt = state.lastMotionMs ? clamp((nowMs - state.lastMotionMs) / 1000, 0.004, 0.15) : 0.016;
+        state.lastMotionMs = nowMs;
+
+        // Time-constant adaptive Low-Pass Filter
+        const alpha = dt / (CFG.lpfTauSec + dt);
+        const alphaBump = dt / (CFG.bumpTauSec + dt);
+
+        state.filtLonG = state.filtLonG + alpha * (lonG - state.filtLonG);
+        state.filtLatG = state.filtLatG + alpha * (latG - state.filtLatG);
+        state.filtVertG = state.filtVertG + alphaBump * (vertG - state.filtVertG);
+
+        const fLon = state.filtLonG;
+        const fLat = state.filtLatG;
+        const fVert = state.filtVertG;
+
+        const gComb = Math.hypot(fLon, fLat);
+        if (gComb > state.peakG) state.peakG = gComb;
+
+        // Track ineffective longitudinal/lateral kinetic energy loss
+        state.totalActiveSec += dt;
+        const excessLon = Math.max(0, Math.abs(fLon) - 0.12);
+        const excessLat = Math.max(0, Math.abs(fLat) - 0.18);
+        state.wastedEnergyIntegral += (excessLon * excessLon + 0.55 * excessLat * excessLat) * dt;
+
+        // Trail for live G-G radar
+        state.trail.push({ lat: fLat, lon: fLon, t: nowMs });
+        if (state.trail.length > 48) state.trail.shift();
+
+        // Scatter & raw sample buffer (throttled ~10 Hz for compact memory & JSON)
+        if (nowMs - state.lastRawLogMs >= 100) {
+          state.lastRawLogMs = nowMs;
+          if (state.scatterPoints.length < CFG.maxScatterPoints) {
+            state.scatterPoints.push([Number(fLat.toFixed(3)), Number(fLon.toFixed(3))]);
+          } else if (Math.random() < 0.25) {
+            const idx = Math.floor(Math.random() * CFG.maxScatterPoints);
+            state.scatterPoints[idx] = [Number(fLat.toFixed(3)), Number(fLon.toFixed(3))];
+          }
+          if (state.rawLog.length < CFG.maxRawLogPoints) {
+            state.rawLog.push({
+              t: Math.round(nowMs - state.tripStartMs),
+              lonG: Number(fLon.toFixed(3)),
+              latG: Number(fLat.toFixed(3)),
+              vertG: Number(fVert.toFixed(3)),
+              speedKmh: Number(state.currentSpeedKmh.toFixed(1))
+            });
+          }
+        }
+
+        // 1. Harsh Acceleration Detector (> +0.35g)
+        const dAcc = state.detectors.accel;
+        if (!dAcc.active) {
+          if (fLon >= CFG.threshAccelG && nowMs >= dAcc.cooldownUntil) {
+            if (!dAcc.aboveSince) dAcc.aboveSince = nowMs;
+            dAcc.peak = Math.max(dAcc.peak, fLon);
+            if (nowMs - dAcc.aboveSince >= CFG.minEventHoldMs) {
+              dAcc.active = true;
+              recordEvent("accel", dAcc.peak, `急加速 +${dAcc.peak.toFixed(2)}g`, "warn", el.tileAccel);
+            }
+          } else {
+            dAcc.aboveSince = 0;
+            dAcc.peak = 0;
+          }
+        } else if (fLon < CFG.threshAccelG * CFG.hystReleaseRatio) {
+          dAcc.active = false;
+          dAcc.aboveSince = 0;
+          dAcc.peak = 0;
+          dAcc.cooldownUntil = nowMs + CFG.eventCooldownMs;
+        }
+
+        // 2. Harsh Braking Detector (< -0.35g)
+        const dBrk = state.detectors.brake;
+        if (!dBrk.active) {
+          if (fLon <= CFG.threshBrakeG && nowMs >= dBrk.cooldownUntil) {
+            if (!dBrk.aboveSince) dBrk.aboveSince = nowMs;
+            dBrk.peak = Math.min(dBrk.peak, fLon);
+            if (nowMs - dBrk.aboveSince >= CFG.minEventHoldMs) {
+              dBrk.active = true;
+              recordEvent("brake", dBrk.peak, `急刹车 ${dBrk.peak.toFixed(2)}g`, "danger", el.tileBrake);
+            }
+          } else {
+            dBrk.aboveSince = 0;
+            dBrk.peak = 0;
+          }
+        } else if (fLon > CFG.threshBrakeG * CFG.hystReleaseRatio) {
+          dBrk.active = false;
+          dBrk.aboveSince = 0;
+          dBrk.peak = 0;
+          dBrk.cooldownUntil = nowMs + CFG.eventCooldownMs;
+        }
+
+        // 3. Sharp Turn Detector (|lat| > 0.40g)
+        const dTurn = state.detectors.turn;
+        const absLat = Math.abs(fLat);
+        if (!dTurn.active) {
+          if (absLat >= CFG.threshTurnG && nowMs >= dTurn.cooldownUntil) {
+            if (!dTurn.aboveSince) dTurn.aboveSince = nowMs;
+            dTurn.peak = Math.max(dTurn.peak, absLat);
+            if (nowMs - dTurn.aboveSince >= CFG.minEventHoldMs) {
+              dTurn.active = true;
+              const dir = fLat >= 0 ? "右" : "左";
+              recordEvent("turn", dTurn.peak, `${dir}急转弯 ${dTurn.peak.toFixed(2)}g`, "warn", el.tileTurn);
+            }
+          } else {
+            dTurn.aboveSince = 0;
+            dTurn.peak = 0;
+          }
+        } else if (absLat < CFG.threshTurnG * CFG.hystReleaseRatio) {
+          dTurn.active = false;
+          dTurn.aboveSince = 0;
+          dTurn.peak = 0;
+          dTurn.cooldownUntil = nowMs + CFG.eventCooldownMs;
+        }
+
+        // 4. Hesitation State Machine: Accel pulse (>= +0.16g) -> Brake (<= -0.22g) within 2.5s
+        const h = state.hesitation;
+        if (fLon >= CFG.hesitateAccelTrigG) {
+          if (!h.accelActiveSince) h.accelActiveSince = nowMs;
+          if (nowMs - h.accelActiveSince >= 130) {
+            h.accelPulseAt = nowMs;
+            h.accelPulsePeak = Math.max(h.accelPulsePeak, fLon);
+          }
+        } else {
+          h.accelActiveSince = 0;
+        }
+
+        if (fLon <= CFG.hesitateBrakeTrigG && nowMs >= h.cooldownUntil) {
+          if (!h.brakeActiveSince) h.brakeActiveSince = nowMs;
+          if (
+            nowMs - h.brakeActiveSince >= 130 &&
+            h.accelPulseAt > 0 &&
+            nowMs - h.accelPulseAt <= CFG.hesitateWindowMs
+          ) {
+            h.cooldownUntil = nowMs + CFG.hesitateCooldownMs;
+            h.accelPulseAt = 0;
+            h.accelPulsePeak = 0;
+            h.brakeActiveSince = 0;
+            recordEvent("hesitate", fLon, "犹豫操作：2.5秒内先加速后紧接急刹", "danger", el.tileHesitate);
+          }
+        } else {
+          h.brakeActiveSince = 0;
+          if (h.accelPulseAt > 0 && nowMs - h.accelPulseAt > CFG.hesitateWindowMs) {
+            h.accelPulseAt = 0;
+            h.accelPulsePeak = 0;
+          }
+        }
+
+        // 5. Vertical Bump Counter (secondary metric)
+        const dBump = state.detectors.bump;
+        const absVert = Math.abs(fVert);
+        if (!dBump.active && absVert >= CFG.threshBumpG && nowMs >= dBump.cooldownUntil) {
+          dBump.active = true;
+          dBump.cooldownUntil = nowMs + 1000;
+          state.counts.bump += 1;
+        } else if (dBump.active && absVert < CFG.threshBumpG * 0.5) {
+          dBump.active = false;
+        }
+
+        recomputeScoreAndFuel();
+      }
+
+      function handleDeviceMotion(e) {
+        if (state.phase === "IDLE") return;
+        const nowMs = Date.now();
+        const accG = e.accelerationIncludingGravity;
+        if (!accG || (accG.x === null && accG.y === null && accG.z === null)) return;
+
+        const rawWithG = [accG.x || 0, accG.y || 0, accG.z || 0];
+
+        if (state.phase === "CALIBRATING") {
+          state.calibSamples.push(rawWithG);
+          if (nowMs - state.calibStartMs >= CFG.calibDurationMs) {
+            finalizeCalibration();
+          }
+          return;
+        }
+
+        if (state.phase === "RECORDING" && state.basis) {
+          // Prefer fused gravity-free acceleration when present; fallback to subtracting static gRaw
+          const accLin = e.acceleration;
+          let linVec;
+          if (accLin && accLin.x !== null && accLin.y !== null && accLin.z !== null) {
+            linVec = [accLin.x, accLin.y, accLin.z];
+          } else {
+            linVec = vec.sub(rawWithG, state.basis.gRaw);
+          }
+
+          const gNorm = state.basis.gMag || G_CONST;
+          const lonG = vec.dot(linVec, state.basis.uLon) / gNorm;
+          const latG = vec.dot(linVec, state.basis.uLat) / gNorm;
+          const vertG = vec.dot(linVec, state.basis.uVert) / gNorm;
+
+          processVehicleAcceleration(lonG, latG, vertG, nowMs);
+        }
+      }
+
+      function handleDeviceOrientation(e) {
+        state.orientation.alpha = e.alpha;
+        state.orientation.beta = e.beta;
+        state.orientation.gamma = e.gamma;
+      }
+
+      function finalizeCalibration() {
+        state.basis = buildVehicleBasis(state.calibSamples);
+        state.phase = "RECORDING";
+        state.lastMotionMs = Date.now();
+
+        el.statusDot.className = "status-dot recording";
+        el.oledStatusDot.className = "oled-dot";
+        el.oledStateLabel.textContent = "采集中";
+        el.masterBtn.className = "master-btn stop";
+        el.masterBtnLabel.textContent = "结束行程";
+
+        triggerAlertFlash(
+          `姿态校准完成 (${state.calibSamples.length} 帧) · 开始监测`,
+          "cal"
+        );
+      }
+
+      // Geolocation & Haversine
+      function haversineKm(lat1, lon1, lat2, lon2) {
+        const R = 6371;
+        const toRad = (deg) => (deg * Math.PI) / 180;
+        const dLat = toRad(lat2 - lat1);
+        const dLon = toRad(lon2 - lon1);
+        const a =
+          Math.sin(dLat / 2) ** 2 +
+          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+
+      function startGeolocation() {
+        if (!("geolocation" in navigator)) {
+          el.gpsBadge.textContent = "无 GPS";
+          return;
+        }
+        el.gpsBadge.textContent = "GPS 定位中";
+        state.geoWatchId = navigator.geolocation.watchPosition(
+          (pos) => {
+            const { latitude, longitude, speed, accuracy } = pos.coords;
+            state.gpsAccuracyM = accuracy;
+
+            if (accuracy <= 15) {
+              el.gpsBadge.textContent = `GPS 优 (${Math.round(accuracy)}m)`;
+              el.gpsBadge.className = "badge green";
+            } else if (accuracy <= 35) {
+              el.gpsBadge.textContent = `GPS 良 (${Math.round(accuracy)}m)`;
+              el.gpsBadge.className = "badge blue";
+            } else {
+              el.gpsBadge.textContent = `GPS 弱 (${Math.round(accuracy)}m)`;
+              el.gpsBadge.className = "badge orange";
+            }
+
+            let speedKmh = speed !== null && speed >= 0 ? speed * 3.6 : null;
+
+            if (state.lastGpsPos && accuracy <= 40) {
+              const dtSec = (pos.timestamp - state.lastGpsPos.timestamp) / 1000;
+              const stepKm = haversineKm(
+                state.lastGpsPos.latitude,
+                state.lastGpsPos.longitude,
+                latitude,
+                longitude
+              );
+              const stepM = stepKm * 1000;
+              const minMoveM = Math.max(3.5, accuracy * 0.35);
+
+              if (dtSec > 0.4 && stepM >= minMoveM && stepM / dtSec < 75) {
+                state.distanceKm += stepKm;
+                if (speedKmh === null) speedKmh = (stepKm / dtSec) * 3600;
+                state.lastGpsPos = { latitude, longitude, timestamp: pos.timestamp };
+              }
+            } else if (accuracy <= 40) {
+              state.lastGpsPos = { latitude, longitude, timestamp: pos.timestamp };
+            }
+
+            if (speedKmh !== null && state.phase === "RECORDING") {
+              state.currentSpeedKmh = speedKmh < 1.2 ? 0 : speedKmh;
+              if (state.currentSpeedKmh > state.maxSpeedKmh) {
+                state.maxSpeedKmh = state.currentSpeedKmh;
+              }
+              state.speedSamplesSum += state.currentSpeedKmh;
+              state.speedSamplesCount += 1;
+            }
+          },
+          () => {
+            el.gpsBadge.textContent = "GPS 受限";
+            el.gpsBadge.className = "badge orange";
+          },
+          { enableHighAccuracy: true, maximumAge: 1000, timeout: 10000 }
+        );
+      }
+
+      function stopGeolocation() {
+        if (state.geoWatchId !== null && "geolocation" in navigator) {
+          navigator.geolocation.clearWatch(state.geoWatchId);
+          state.geoWatchId = null;
+        }
+        el.gpsBadge.textContent = "GPS 待机";
+        el.gpsBadge.className = "badge";
+      }
+
+      // Silent best-effort Screen Wake Lock
+      async function requestWakeLockSilent() {
+        try {
+          if ("wakeLock" in navigator) {
+            state.wakeLock = await navigator.wakeLock.request("screen");
+          }
+        } catch (_) {
+          // Silently ignored per specification
+        }
+      }
+
+      function releaseWakeLockSilent() {
+        try {
+          if (state.wakeLock) {
+            state.wakeLock.release();
+            state.wakeLock = null;
+          }
+        } catch (_) {}
+      }
+
+      // Demo Signal Simulator (for indoor / desktop testing)
+      function startDemoLoop() {
+        let t = 0;
+        let simSpeed = 28;
+        state.demoIntervalId = setInterval(() => {
+          const nowMs = Date.now();
+          if (state.phase === "CALIBRATING") {
+            state.calibSamples.push([0.1, 4.9, -8.5]);
+            if (nowMs - state.calibStartMs >= CFG.calibDurationMs) {
+              finalizeCalibration();
+            }
+            return;
+          }
+          if (state.phase !== "RECORDING") return;
+
+          t += 0.05;
+          // Periodic maneuvers: smooth cruise, occasional turn, occasional hesitation
+          let lonG = 0.04 * Math.sin(t * 0.9);
+          let latG = 0.05 * Math.cos(t * 0.7);
+          let vertG = 0.03 * Math.sin(t * 7.5);
+
+          const phaseMod = t % 24;
+          if (phaseMod > 4 && phaseMod < 5.2) {
+            lonG = 0.39; // harsh accel
+            simSpeed = Math.min(78, simSpeed + 1.2);
+          } else if (phaseMod > 8.5 && phaseMod < 9.3) {
+            lonG = 0.22; // hesitation accel phase
+            simSpeed += 0.3;
+          } else if (phaseMod > 10.2 && phaseMod < 11.2) {
+            lonG = -0.38; // quick brake within 2.5s -> triggers hesitation + harsh brake
+            simSpeed = Math.max(18, simSpeed - 1.5);
+          } else if (phaseMod > 15 && phaseMod < 16.4) {
+            latG = 0.44; // sharp right turn
+          } else {
+            simSpeed = clamp(simSpeed + (Math.random() - 0.48) * 0.8, 22, 68);
+          }
+
+          state.currentSpeedKmh = simSpeed;
+          if (simSpeed > state.maxSpeedKmh) state.maxSpeedKmh = simSpeed;
+          state.speedSamplesSum += simSpeed;
+          state.speedSamplesCount += 1;
+          state.distanceKm += (simSpeed / 3600) * 0.05;
+          el.gpsBadge.textContent = "模拟 GPS";
+          el.gpsBadge.className = "badge blue";
+
+          processVehicleAcceleration(lonG, latG, vertG, nowMs);
+        }, 50);
+      }
+
+      function stopDemoLoop() {
+        if (state.demoIntervalId !== null) {
+          clearInterval(state.demoIntervalId);
+          state.demoIntervalId = null;
+        }
+      }
+
+      // Start & Stop Trip
+      async function startTrip() {
+        if (state.phase !== "IDLE") return;
+
+        // Synchronous iOS 13+ permission requests inside click stack
+        if (!state.demoMode) {
+          let motionPromise = Promise.resolve("granted");
+          let orientPromise = Promise.resolve("granted");
+          try {
+            if (
+              typeof DeviceMotionEvent !== "undefined" &&
+              typeof DeviceMotionEvent.requestPermission === "function"
+            ) {
+              motionPromise = DeviceMotionEvent.requestPermission();
+            }
+            if (
+              typeof DeviceOrientationEvent !== "undefined" &&
+              typeof DeviceOrientationEvent.requestPermission === "function"
+            ) {
+              orientPromise = DeviceOrientationEvent.requestPermission();
+            }
+          } catch (err) {
+            showToast("请求传感器权限失败");
+          }
+
+          const [motionRes] = await Promise.allSettled([motionPromise, orientPromise]);
+          if (motionRes.status === "fulfilled" && motionRes.value === "denied") {
+            showToast("请在 Safari 设置中允许动作与方向访问");
+            return;
+          }
+        }
+
+        resetTripState();
+        state.phase = "CALIBRATING";
+        state.tripStartMs = Date.now();
+        state.calibStartMs = Date.now();
+
+        el.statusDot.className = "status-dot calibrating";
+        el.oledStatusDot.className = "oled-dot";
+        el.oledStateLabel.textContent = "校准中";
+        el.masterBtn.className = "master-btn calibrating";
+        el.masterBtnLabel.textContent = "静止校准 1 秒...";
+        el.openLastReportBtn.classList.add("hidden");
+        el.alertText.textContent = "请保持车辆静止 1 秒，正在采集重力基准矢量...";
+
+        requestWakeLockSilent();
+        updateTimerDisplay();
+        state.timerIntervalId = setInterval(updateTimerDisplay, 250);
+
+        if (state.demoMode) {
+          startDemoLoop();
+        } else {
+          window.addEventListener("devicemotion", handleDeviceMotion, { passive: true });
+          window.addEventListener("deviceorientation", handleDeviceOrientation, { passive: true });
+          state.motionAttached = true;
+          state.orientationAttached = true;
+          startGeolocation();
+
+          // Guarantee calibration never stalls if device throttles sensor events
+          setTimeout(() => {
+            if (state.phase === "CALIBRATING") {
+              const noSamples = state.calibSamples.length === 0;
+              finalizeCalibration();
+              if (noSamples) {
+                showToast("未检测到硬件加速度传感器，可于设置开启演示模式");
+              }
+            }
+          }, 1500);
+        }
+
+        startRenderLoop();
+      }
+
+      function stopTrip() {
+        if (state.phase === "IDLE") return;
+
+        const durationMs = Date.now() - state.tripStartMs;
+        state.phase = "IDLE";
+
+        if (state.motionAttached) {
+          window.removeEventListener("devicemotion", handleDeviceMotion);
+          state.motionAttached = false;
+        }
+        if (state.orientationAttached) {
+          window.removeEventListener("deviceorientation", handleDeviceOrientation);
+          state.orientationAttached = false;
+        }
+        stopGeolocation();
+        stopDemoLoop();
+        releaseWakeLockSilent();
+
+        if (state.timerIntervalId) {
+          clearInterval(state.timerIntervalId);
+          state.timerIntervalId = null;
+        }
+        stopRenderLoop();
+
+        el.statusDot.className = "status-dot";
+        el.oledStatusDot.className = "oled-dot idle";
+        el.oledStateLabel.textContent = "待命";
+        el.masterBtn.className = "master-btn start";
+        el.masterBtnLabel.textContent = "开始行程";
+        el.alertText.textContent = "行程已结束 · 可查看复盘报告";
+
+        if (state.isOledMode) {
+          setOledMode(false);
+        }
+
+        const avgSpeed = state.speedSamplesCount > 0
+          ? state.speedSamplesSum / state.speedSamplesCount
+          : (durationMs > 3000 ? (state.distanceKm / (durationMs / 3600000)) : 0);
+
+        const wastePct = state.totalActiveSec > 1
+          ? clamp((state.wastedEnergyIntegral / state.totalActiveSec) * 100, 0, 99.9)
+          : 0;
+
+        state.lastReport = {
+          app: "DriArhhhh",
+          endedAt: new Date().toISOString(),
+          durationMs,
+          durationFormatted: formatDuration(durationMs),
+          distanceKm: Number(state.distanceKm.toFixed(3)),
+          avgSpeedKmh: Number(avgSpeed.toFixed(1)),
+          maxSpeedKmh: Number(state.maxSpeedKmh.toFixed(1)),
+          smoothnessScore: state.smoothnessScore,
+          fuelRating: state.fuelRating,
+          wastedEnergyPct: Number(wastePct.toFixed(1)),
+          peakG: Number(state.peakG.toFixed(3)),
+          counts: { ...state.counts },
+          calibrationBasis: state.basis,
+          events: [...state.eventsLog],
+          scatterPoints: [...state.scatterPoints],
+          rawSamples: [...state.rawLog]
+        };
+
+        el.openLastReportBtn.classList.remove("hidden");
+        openReportModal(state.lastReport);
+      }
+
+      // Live Dashboard Rendering (Paused completely when OLED Mode is ON)
+      function renderDashboardValues() {
+        const fuel = getFuelInfo(state.smoothnessScore);
+        el.scoreValue.textContent = String(state.smoothnessScore);
+        el.scoreValue.style.color = fuel.color;
+        el.scoreBarFill.style.width = `${state.smoothnessScore}%`;
+        el.scoreBarFill.style.backgroundColor = fuel.color;
+        el.fuelBadge.textContent = fuel.label;
+        el.fuelBadge.className = `badge ${fuel.cls}`;
+
+        const wastePct = state.totalActiveSec > 1
+          ? clamp((state.wastedEnergyIntegral / state.totalActiveSec) * 100, 0, 99.9)
+          : 0;
+        el.energyWasteValue.textContent = `${wastePct.toFixed(1)}%`;
+
+        el.speedValue.textContent = String(Math.round(state.currentSpeedKmh));
+        el.distanceValue.textContent = `${state.distanceKm.toFixed(2)} km`;
+        el.maxSpeedValue.textContent = `${Math.round(state.maxSpeedKmh)} km/h`;
+
+        el.peakGBadge.textContent = `峰值 ${state.peakG.toFixed(2)}g`;
+
+        const lon = state.filtLonG;
+        const lat = state.filtLatG;
+        el.lonGValue.textContent = `${lon >= 0 ? "+" : ""}${lon.toFixed(2)}g`;
+        el.latGValue.textContent = `${lat >= 0 ? "+" : ""}${lat.toFixed(2)}g`;
+        el.vertGValue.textContent = `${Math.abs(state.filtVertG).toFixed(2)}g`;
+        el.bumpCountInline.textContent = String(state.counts.bump);
+
+        updateBiBar(el.lonBarFill, lon, 0.5, CFG.threshAccelG);
+        updateBiBar(el.latBarFill, lat, 0.5, CFG.threshTurnG);
+
+        el.countAccel.textContent = String(state.counts.accel);
+        el.countBrake.textContent = String(state.counts.brake);
+        el.countTurn.textContent = String(state.counts.turn);
+        el.countHesitate.textContent = String(state.counts.hesitate);
+      }
+
+      function updateBiBar(barEl, valueG, maxScaleG, warnG) {
+        const pct = clamp((Math.abs(valueG) / maxScaleG) * 50, 0, 50);
+        barEl.style.width = `${pct}%`;
+        if (valueG >= 0) {
+          barEl.style.left = "50%";
+          barEl.style.right = "auto";
+        } else {
+          barEl.style.left = `${50 - pct}%`;
+        }
+        const absG = Math.abs(valueG);
+        barEl.style.backgroundColor =
+          absG >= warnG ? "#FF453A" : absG >= warnG * 0.65 ? "#FF9F0A" : "#30D158";
+      }
+
+      function drawGGCanvas() {
+        const canvas = el.ggCanvas;
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.round(rect.width * dpr);
+        const h = Math.round(rect.height * dpr);
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+
+        const ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w / 2;
+        const cy = h / 2;
+        const maxR = Math.min(cx, cy) - 10 * dpr;
+        const maxG = 0.6;
+
+        // Concentric rings: 0.2g, 0.4g, 0.6g
+        const rings = [0.2, 0.4, 0.6];
+        ctx.lineWidth = 1 * dpr;
+        for (const gRing of rings) {
+          const r = (gRing / maxG) * maxR;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.strokeStyle = gRing === 0.4 ? "rgba(255, 159, 10, 0.28)" : "rgba(255, 255, 255, 0.11)";
+          ctx.stroke();
+        }
+
+        // Crosshairs
+        ctx.beginPath();
+        ctx.moveTo(cx - maxR, cy);
+        ctx.lineTo(cx + maxR, cy);
+        ctx.moveTo(cx, cy - maxR);
+        ctx.lineTo(cx, cy + maxR);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
+        ctx.stroke();
+
+        // Labels
+        ctx.fillStyle = "rgba(235, 235, 245, 0.36)";
+        ctx.font = `600 ${Math.round(9 * dpr)}px -apple-system, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.fillText("0.4g", cx, cy - (0.4 / maxG) * maxR + 10 * dpr);
+
+        // Motion trail
+        const trail = state.trail;
+        if (trail.length > 1) {
+          for (let i = 1; i < trail.length; i++) {
+            const p0 = trail[i - 1];
+            const p1 = trail[i];
+            const x0 = cx + clamp(p0.lat / maxG, -1, 1) * maxR;
+            const y0 = cy - clamp(p0.lon / maxG, -1, 1) * maxR;
+            const x1 = cx + clamp(p1.lat / maxG, -1, 1) * maxR;
+            const y1 = cy - clamp(p1.lon / maxG, -1, 1) * maxR;
+            const alpha = (i / trail.length) * 0.55;
+            ctx.beginPath();
+            ctx.moveTo(x0, y0);
+            ctx.lineTo(x1, y1);
+            ctx.strokeStyle = `rgba(100, 210, 255, ${alpha.toFixed(2)})`;
+            ctx.lineWidth = 2 * dpr;
+            ctx.stroke();
+          }
+        }
+
+        // Current dot
+        const curX = cx + clamp(state.filtLatG / maxG, -1, 1) * maxR;
+        const curY = cy - clamp(state.filtLonG / maxG, -1, 1) * maxR;
+        const gMag = Math.hypot(state.filtLatG, state.filtLonG);
+        const dotColor = gMag >= 0.35 ? "#FF453A" : gMag >= 0.22 ? "#FF9F0A" : "#30D158";
+
+        ctx.beginPath();
+        ctx.arc(curX, curY, 9 * dpr, 0, Math.PI * 2);
+        ctx.fillStyle = gMag >= 0.35 ? "rgba(255,69,58,0.28)" : "rgba(48,209,88,0.24)";
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(curX, curY, 4.5 * dpr, 0, Math.PI * 2);
+        ctx.fillStyle = dotColor;
+        ctx.fill();
+      }
+
+      function renderTick() {
+        if (state.isOledMode) {
+          state.rafId = null;
+          return;
+        }
+        renderDashboardValues();
+        drawGGCanvas();
+        if (state.phase !== "IDLE") {
+          state.rafId = requestAnimationFrame(renderTick);
+        } else {
+          state.rafId = null;
+        }
+      }
+
+      function startRenderLoop() {
+        if (state.isOledMode || state.rafId !== null) return;
+        state.rafId = requestAnimationFrame(renderTick);
+      }
+
+      function stopRenderLoop() {
+        if (state.rafId !== null) {
+          cancelAnimationFrame(state.rafId);
+          state.rafId = null;
+        }
+      }
+
+      // OLED Pseudo-Screen-Off Mode
+      function setOledMode(enabled) {
+        state.isOledMode = enabled;
+        if (enabled) {
+          stopRenderLoop();
+          closeSheet(el.settingsSheet);
+          el.oledOverlay.classList.remove("hidden");
+          updateLocalClock();
+          updateTimerDisplay();
+        } else {
+          el.oledOverlay.classList.add("hidden");
+          drawGGCanvas();
+          renderDashboardValues();
+          if (state.phase !== "IDLE") {
+            startRenderLoop();
+          }
+        }
+      }
+
+      // Report Scatter Chart
+      function drawReportScatter(points) {
+        const canvas = el.reportScatterCanvas;
+        const rect = canvas.getBoundingClientRect();
+        const sizeCss = rect.width || 240;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.round(sizeCss * dpr);
+        canvas.width = w;
+        canvas.height = w;
+
+        const ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, w, w);
+
+        const cx = w / 2;
+        const cy = w / 2;
+        const maxR = cx - 12 * dpr;
+        const maxG = 0.6;
+
+        for (const rG of [0.2, 0.4, 0.6]) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, (rG / maxG) * maxR, 0, Math.PI * 2);
+          ctx.strokeStyle = rG === 0.4 ? "rgba(255,159,10,0.3)" : "rgba(255,255,255,0.12)";
+          ctx.lineWidth = 1 * dpr;
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.moveTo(cx - maxR, cy);
+        ctx.lineTo(cx + maxR, cy);
+        ctx.moveTo(cx, cy - maxR);
+        ctx.lineTo(cx, cy + maxR);
+        ctx.strokeStyle = "rgba(255,255,255,0.12)";
+        ctx.stroke();
+
+        for (const [latG, lonG] of points) {
+          const x = cx + clamp(latG / maxG, -1, 1) * maxR;
+          const y = cy - clamp(lonG / maxG, -1, 1) * maxR;
+          const mag = Math.hypot(latG, lonG);
+          ctx.beginPath();
+          ctx.arc(x, y, 2.2 * dpr, 0, Math.PI * 2);
+          ctx.fillStyle =
+            mag >= 0.35
+              ? "rgba(255, 69, 58, 0.78)"
+              : mag >= 0.22
+                ? "rgba(255, 159, 10, 0.68)"
+                : "rgba(48, 209, 88, 0.55)";
+          ctx.fill();
+        }
+      }
+
+      // Safe Lightweight Markdown Renderer for Gemini Output
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderSimpleMarkdown(mdText) {
+        const lines = mdText.split(/\r?\n/);
+        let html = "";
+        let inList = false;
+
+        const formatInline = (s) =>
+          escapeHtml(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+
+        for (const raw of lines) {
+          const line = raw.trim();
+          if (!line) {
+            if (inList) {
+              html += "</ul>";
+              inList = false;
+            }
+            continue;
+          }
+          if (/^#{1,4}\s+/.test(line)) {
+            if (inList) {
+              html += "</ul>";
+              inList = false;
+            }
+            html += `<h4>${formatInline(line.replace(/^#{1,4}\s+/, ""))}</h4>`;
+          } else if (/^[-*•]\s+/.test(line) || /^\d+\.\s+/.test(line)) {
+            if (!inList) {
+              html += "<ul>";
+              inList = true;
+            }
+            const item = line.replace(/^([-*•]|\d+\.)\s+/, "");
+            html += `<li>${formatInline(item)}</li>`;
+          } else {
+            if (inList) {
+              html += "</ul>";
+              inList = false;
+            }
+            html += `<p>${formatInline(line)}</p>`;
+          }
+        }
+        if (inList) html += "</ul>";
+        return html;
+      }
+
+      function buildLocalCommentary(rep) {
+        const lines = [];
+        if (rep.smoothnessScore >= 88) {
+          lines.push("整体驾驶极为线性平稳，提前预判路况意识优秀，动能回收与滑行利用充分。");
+        } else if (rep.smoothnessScore >= 72) {
+          lines.push("整体驾驶风格较为稳健，偶发加减速波动，仍有小幅节油与舒适性提升空间。");
+        } else {
+          lines.push("本趟行程纵向与横向 G 值波动频繁，加减速衔接偏急促，乘客舒适度与燃油经济性受损明显。");
+        }
+
+        if (rep.counts.hesitate > 0) {
+          lines.push(`检测到 ${rep.counts.hesitate} 次“犹豫操作”（2.5秒内先给油后紧接刹车），这是最耗油且易晕车的操作，建议拉大跟车距离、善用松油门滑行。`);
+        }
+        if (rep.counts.brake > 0) {
+          lines.push(`出现 ${rep.counts.brake} 次急刹车，建议在路口与前车减速时提前收油并采用分段式轻柔制动。`);
+        }
+        if (rep.counts.turn > 0) {
+          lines.push(`出现 ${rep.counts.turn} 次急转弯，入弯前应提前完成减速，避免弯中重刹或猛打方向。`);
+        }
+        return lines.join("\n\n");
+      }
+
+      function buildReportSummaryText(rep, aiText) {
+        return [
+          `【DriArhhhh 车载驾驶评估报告】`,
+          `行驶时长：${rep.durationFormatted} | 总里程：${rep.distanceKm.toFixed(2)} km`,
+          `车速表现：均速 ${rep.avgSpeedKmh} km/h / 最高 ${rep.maxSpeedKmh} km/h`,
+          `丝滑度总分：${rep.smoothnessScore}/100 | 费油度评级：${rep.fuelRating}（无效损耗 ${rep.wastedEnergyPct}%）`,
+          `动作统计：急加速 ${rep.counts.accel} 次、急刹车 ${rep.counts.brake} 次、急转弯 ${rep.counts.turn} 次、犹豫操作 ${rep.counts.hesitate} 次、过坎 ${rep.counts.bump} 次`,
+          ``,
+          `【驾驶诊断与省油建议】`,
+          aiText
+        ].join("\n");
+      }
+
+      async function runGeminiCoachAnalysis(rep) {
+        const apiKey = (localStorage.getItem(STORAGE_API_KEY) || "").trim();
+        const localFallback = buildLocalCommentary(rep);
+
+        if (!apiKey) {
+          el.aiModelBadge.textContent = "本地引擎";
+          const fallbackHtml =
+            renderSimpleMarkdown(localFallback) +
+            `<p style="color:var(--label-secondary);font-size:12px;margin-top:10px;">提示：在右上角设置中填入 Google AI Studio Gemini API Key 后，可自动调用 <code>gemini-2.5-flash</code> 生成深度教练诊断。</p>`;
+          el.aiAnalysisBox.innerHTML = fallbackHtml;
+          state.latestAnalysisText = buildReportSummaryText(rep, localFallback);
+          return;
+        }
+
+        el.aiModelBadge.textContent = "gemini-2.5-flash";
+        el.aiAnalysisBox.innerHTML = `<div class="ai-loading"><span class="spinner"></span><span>Gemini AI 教练正在诊断本趟行程数据...</span></div>`;
+
+        const prompt = [
+          "你是一位资深汽车驾控工程师与节油驾驶教练。请根据以下真实车载传感器采集的行程数据，给出简明、直击痛点的中文诊断（250-350字以内），包含两部分小标题：'### 驾驶痛点诊断' 和 '### 省油与丝滑度优化建议'。",
+          `行程数据 JSON：${JSON.stringify({
+            duration: rep.durationFormatted,
+            distanceKm: rep.distanceKm,
+            avgSpeedKmh: rep.avgSpeedKmh,
+            maxSpeedKmh: rep.maxSpeedKmh,
+            smoothnessScore: rep.smoothnessScore,
+            fuelRating: rep.fuelRating,
+            wastedEnergyPct: rep.wastedEnergyPct,
+            peakG: rep.peakG,
+            eventsCount: rep.counts,
+            keyEventsTimeline: rep.events.slice(0, 20)
+          })}`
+        ].join("\n\n");
+
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const resp = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: {
+                temperature: 0.55,
+                maxOutputTokens: 700
+              }
+            })
+          });
+
+          if (!resp.ok) {
+            const errBody = await resp.text();
+            throw new Error(`HTTP ${resp.status}: ${errBody.slice(0, 140)}`);
+          }
+
+          const data = await resp.json();
+          const aiText =
+            data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("\n").trim() || "";
+
+          if (!aiText) throw new Error("模型未返回文本内容");
+
+          el.aiAnalysisBox.innerHTML = renderSimpleMarkdown(aiText);
+          state.latestAnalysisText = buildReportSummaryText(rep, aiText);
+        } catch (err) {
+          const msg = `${localFallback}\n\n（Gemini API 调用失败：${err.message}，已自动回退为本地诊断）`;
+          el.aiAnalysisBox.innerHTML = renderSimpleMarkdown(msg);
+          state.latestAnalysisText = buildReportSummaryText(rep, msg);
+        }
+      }
+
+      // Sheet Controls
+      function openSheet(sheetEl) {
+        sheetEl.classList.add("open");
+        sheetEl.setAttribute("aria-hidden", "false");
+      }
+
+      function closeSheet(sheetEl) {
+        sheetEl.classList.remove("open");
+        sheetEl.setAttribute("aria-hidden", "true");
+      }
+
+      function openReportModal(rep) {
+        const fuel = getFuelInfo(rep.smoothnessScore);
+        el.repScore.textContent = `${rep.smoothnessScore}`;
+        el.repScore.style.color = fuel.color;
+        el.repFuelBadge.textContent = rep.fuelRating;
+        el.repFuelBadge.className = `badge ${fuel.cls}`;
+
+        el.repDuration.textContent = rep.durationFormatted;
+        el.repDistance.textContent = `${rep.distanceKm.toFixed(2)} km`;
+        el.repSpeeds.innerHTML = `${Math.round(rep.avgSpeedKmh)} / ${Math.round(rep.maxSpeedKmh)} <span style="font-size:12px;color:var(--label-secondary)">km/h</span>`;
+        el.repWaste.textContent = `${rep.wastedEnergyPct}%`;
+        el.repBumps.textContent = `过坎/颠簸 ${rep.counts.bump} 次`;
+
+        el.repAccel.textContent = String(rep.counts.accel);
+        el.repBrake.textContent = String(rep.counts.brake);
+        el.repTurn.textContent = String(rep.counts.turn);
+        el.repHesitate.textContent = String(rep.counts.hesitate);
+        el.repSampleCount.textContent = `${rep.scatterPoints.length} 点`;
+
+        openSheet(el.reportSheet);
+        requestAnimationFrame(() => drawReportScatter(rep.scatterPoints));
+        runGeminiCoachAnalysis(rep);
+      }
+
+      // Export JSON & Copy Analysis
+      function exportTripJson() {
+        if (!state.lastReport) return;
+        const jsonStr = JSON.stringify(state.lastReport, null, 2);
+        const blob = new Blob([jsonStr], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const ts = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `driarhhhh-trip-${ts}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        showToast("已触发 JSON 数据导出");
+      }
+
+      async function copyReportText() {
+        if (!state.lastReport) return;
+        const text =
+          state.latestAnalysisText ||
+          buildReportSummaryText(state.lastReport, buildLocalCommentary(state.lastReport));
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
+          showToast("已复制行程分析文本");
+        } catch (_) {
+          showToast("复制失败，请手动长按选择");
+        }
+      }
+
+      // Bindings
+      el.masterBtn.addEventListener("click", () => {
+        if (state.phase === "IDLE") {
+          startTrip();
+        } else {
+          stopTrip();
+        }
+      });
+
+      el.openLastReportBtn.addEventListener("click", () => {
+        if (state.lastReport) openReportModal(state.lastReport);
+      });
+
+      el.quickOledBtn.addEventListener("click", () => setOledMode(true));
+      el.settingsOledBtn.addEventListener("click", () => setOledMode(true));
+      el.oledOverlay.addEventListener("click", () => setOledMode(false));
+
+      el.openSettingsBtn.addEventListener("click", () => {
+        el.geminiKeyInput.value = localStorage.getItem(STORAGE_API_KEY) || "";
+        el.demoModeToggle.checked = state.demoMode;
+        openSheet(el.settingsSheet);
+      });
+      el.closeSettingsBtn.addEventListener("click", () => closeSheet(el.settingsSheet));
+      el.settingsSheet.addEventListener("click", (e) => {
+        if (e.target === el.settingsSheet) closeSheet(el.settingsSheet);
+      });
+
+      el.closeReportBtn.addEventListener("click", () => closeSheet(el.reportSheet));
+      el.reportSheet.addEventListener("click", (e) => {
+        if (e.target === el.reportSheet) closeSheet(el.reportSheet);
+      });
+
+      el.saveGeminiKeyBtn.addEventListener("click", () => {
+        const key = el.geminiKeyInput.value.trim();
+        if (!key) {
+          showToast("请输入有效的 Gemini API Key");
+          return;
+        }
+        localStorage.setItem(STORAGE_API_KEY, key);
+        showToast("Gemini API Key 已保存至本地");
+      });
+
+      el.clearGeminiKeyBtn.addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_API_KEY);
+        el.geminiKeyInput.value = "";
+        showToast("已清除本地 API Key");
+      });
+
+      el.demoModeToggle.addEventListener("change", (e) => {
+        state.demoMode = e.target.checked;
+        localStorage.setItem(STORAGE_DEMO_KEY, state.demoMode ? "1" : "0");
+        showToast(state.demoMode ? "已开启模拟驾驶测试模式" : "已切换为真实车载传感器");
+      });
+
+      el.exportJsonBtn.addEventListener("click", exportTripJson);
+      el.copyReportBtn.addEventListener("click", copyReportText);
+
+      // Re-acquire WakeLock on foreground return if active
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && state.phase !== "IDLE") {
+          requestWakeLockSilent();
+        }
+      });
+
+      // Init Clock & Static Canvas
+      updateLocalClock();
+      setInterval(updateLocalClock, 5000);
+      drawGGCanvas();
+      window.addEventListener("resize", () => {
+        if (!state.isOledMode) drawGGCanvas();
+      });
+    })();
+  </script>
+</body>
+</html>
