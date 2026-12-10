@@ -1262,7 +1262,7 @@
         <div class="ios-input-wrap">
           <div>
             <div class="ios-row-title" id="lblApiTitle">Gemini AI 教练 API Key</div>
-            <div class="ios-row-desc" id="lblApiDesc">来自 Google AI Studio，仅保存在本地浏览器 localStorage。结束行程后将自动调用 gemini-2.5-flash 生成深度诊断（未填写时默认使用内置本地规则引擎）。</div>
+            <div class="ios-row-desc" id="lblApiDesc">来自 Google AI Studio，仅保存在本地浏览器 localStorage。结束行程后将自动调用 gemini-3.8-flash 生成深度诊断（未填写时默认使用内置本地规则引擎）。</div>
           </div>
           <input
             type="password"
@@ -1429,7 +1429,7 @@
           demoTitle: "模拟驾驶测试模式",
           demoDesc: "无真实传感器或室内调试时，注入逼真加减速/转弯/犹豫信号",
           apiTitle: "Gemini AI 教练 API Key",
-          apiDesc: "来自 Google AI Studio，仅保存在本地浏览器 localStorage。结束行程后自动调用 gemini-2.5-flash 生成深度诊断（未填写时默认使用内置本地规则引擎）。",
+          apiDesc: "来自 Google AI Studio，仅保存在本地浏览器 localStorage。结束行程后自动调用 gemini-3.8-flash 生成深度诊断（未填写时默认使用内置本地规则引擎）。",
           saveKey: "保存 Key",
           clearKey: "清除",
           reportTitle: "行程驾驶复盘",
@@ -1463,7 +1463,7 @@
           toastExported: "已触发 JSON 数据导出",
           toastCopied: "已复制行程分析文本",
           toastCopyFail: "复制失败，请手动长按选择",
-          fallbackApiHint: "提示：当前展示的是内置规则引擎的基础评估。在右上角设置中填入 Google AI Studio Gemini API Key 后，可调用 gemini-2.5-flash 进行深度分析。"
+          fallbackApiHint: "提示：当前展示的是内置规则引擎的基础评估。在右上角设置中填入 Google AI Studio Gemini API Key 后，可调用 gemini-3.8-flash 进行深度分析。"
         },
         en: {
           pageTitle: "DriArhhhh — Driving Coach",
@@ -1519,7 +1519,7 @@
           demoTitle: "Simulated Driving Demo Mode",
           demoDesc: "Inject realistic accel, braking, turns & hesitation signals for indoor testing",
           apiTitle: "Gemini AI Coach API Key",
-          apiDesc: "From Google AI Studio, stored locally in browser localStorage. Calls gemini-2.5-flash on trip end (uses built-in rule engine if empty).",
+          apiDesc: "From Google AI Studio, stored locally in browser localStorage. Calls gemini-3.8-flash on trip end (uses built-in rule engine if empty).",
           saveKey: "Save Key",
           clearKey: "Clear",
           reportTitle: "Post-Trip Driving Review",
@@ -2896,7 +2896,7 @@
           return;
         }
 
-        el.aiModelBadge.textContent = "gemini-2.5-flash";
+        el.aiModelBadge.textContent = "gemini-3.8-flash";
         el.aiAnalysisBox.innerHTML = `<div class="ai-loading"><span class="spinner"></span><span>${escapeHtml(L.aiLoading)}</span></div>`;
 
         const prompt = state.lang === "en"
@@ -2931,7 +2931,7 @@
             ].join("\n\n");
 
         try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
           const resp = await fetch(url, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
