@@ -23,6 +23,7 @@
       --ios-yellow: #FFD60A;
       --ios-blue: #0A84FF;
       --ios-teal: #64D2FF;
+      --ios-indigo: #5E5CE6;
       --radius-card: 20px;
       --radius-pill: 9999px;
       --safe-top: env(safe-area-inset-top, 0px);
@@ -212,6 +213,7 @@
     .badge.blue { background: rgba(10, 132, 255, 0.16); color: var(--ios-teal); }
     .badge.orange { background: rgba(255, 159, 10, 0.16); color: var(--ios-orange); }
     .badge.red { background: rgba(255, 69, 58, 0.18); color: var(--ios-red); }
+    .badge.purple { background: rgba(94, 92, 230, 0.2); color: #A5A4FF; }
 
     /* Score & Fuel Card */
     .score-card-body {
@@ -293,7 +295,7 @@
       border-radius: 10px;
       padding: 6px 8px;
       flex: 1;
-      min-width: 64px;
+      min-width: 60px;
     }
 
     .mini-stat-label {
@@ -304,6 +306,87 @@
 
     .mini-stat-val {
       font-size: 13px;
+      font-weight: 600;
+      color: var(--label-primary);
+    }
+
+    /* Traffic & Pace Live Card */
+    .traffic-summary-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .traffic-box {
+      background: var(--bg-elevated);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .traffic-box-label {
+      font-size: 11px;
+      color: var(--label-tertiary);
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .traffic-box-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--label-primary);
+    }
+
+    /* Segmented Speed Distribution Bar */
+    .speed-dist-bar {
+      display: flex;
+      width: 100%;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      overflow: hidden;
+      gap: 2px;
+    }
+
+    .dist-seg {
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+
+    .dist-legend {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px 8px;
+      margin-top: 10px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--label-secondary);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 4px 7px;
+      border-radius: 8px;
+    }
+
+    .legend-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .legend-pct {
       font-weight: 600;
       color: var(--label-primary);
     }
@@ -477,7 +560,7 @@
       color: var(--label-tertiary);
     }
 
-    /* 4-Event Counters Grid (Full Width 4-Columns) */
+    /* 4-Event Counters Grid */
     .events-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -661,7 +744,7 @@
       color: rgba(255, 255, 255, 0.16);
     }
 
-    /* iOS Sheet / Modal (Fixed iOS Safari Vertical Scrolling) */
+    /* iOS Sheet / Modal */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
@@ -739,7 +822,7 @@
       cursor: pointer;
     }
 
-    /* Segmented Control (Language Switch) */
+    /* Segmented Control */
     .seg-control {
       display: inline-flex;
       background: var(--bg-elevated);
@@ -941,9 +1024,105 @@
       letter-spacing: -0.02em;
     }
 
+    /* Speed Bucket Table & Segment List in Report */
+    .bucket-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 8px;
+    }
+
+    .bucket-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bucket-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .bucket-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--label-primary);
+    }
+
+    .bucket-meta {
+      color: var(--label-secondary);
+      font-size: 12px;
+    }
+
+    .bucket-track {
+      width: 100%;
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+
+    .bucket-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 0.3s ease;
+    }
+
+    .segment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .segment-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-elevated);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .segment-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .segment-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--label-primary);
+    }
+
+    .segment-sub {
+      font-size: 11px;
+      color: var(--label-secondary);
+    }
+
+    .segment-right {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .segment-speed {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--label-primary);
+    }
+
     .report-scatter-wrap {
       width: 100%;
-      max-width: 230px;
+      max-width: 220px;
       aspect-ratio: 1 / 1;
       margin: 4px auto 0;
     }
@@ -1100,14 +1279,74 @@
               <div class="mini-stat-val tabular" id="distanceValue">0.00 km</div>
             </div>
             <div class="mini-stat">
-              <div class="mini-stat-label" id="lblMaxSpeed">极速</div>
-              <div class="mini-stat-val tabular" id="maxSpeedValue">0 km/h</div>
+              <div class="mini-stat-label" id="lblAvgSpeedLive">均速</div>
+              <div class="mini-stat-val tabular" id="avgSpeedLiveValue">0 km/h</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Card 3: G-G Friction Circle & Axis Bars -->
+      <!-- Card 3: Live Traffic Condition & Speed Tier Distribution -->
+      <section class="card span-2">
+        <div class="card-header">
+          <span class="card-title" id="lblTrafficTitle">实时路况与速度区间分布</span>
+          <span class="badge blue" id="trafficStateBadge">等待发车</span>
+        </div>
+
+        <div class="traffic-summary-row">
+          <div class="traffic-box">
+            <div class="traffic-box-label" id="lblJamTimeTitle">堵车/低速(&lt;30)</div>
+            <div class="traffic-box-val tabular" id="jamTimeValue">00:00 (0%)</div>
+          </div>
+          <div class="traffic-box">
+            <div class="traffic-box-label" id="lblUnder60Title">60km/h以下占比</div>
+            <div class="traffic-box-val tabular" id="under60Value">0%</div>
+          </div>
+          <div class="traffic-box">
+            <div class="traffic-box-label" id="lblSegPaceTitle">当前路段均速</div>
+            <div class="traffic-box-val tabular" id="currentSegSpeedValue">0 km/h</div>
+          </div>
+        </div>
+
+        <!-- Stacked Horizontal Speed Bar -->
+        <div class="speed-dist-bar" id="liveDistBar">
+          <div class="dist-seg" id="segBar0" style="width: 0%; background: #FF453A;"></div>
+          <div class="dist-seg" id="segBar1" style="width: 0%; background: #FF9F0A;"></div>
+          <div class="dist-seg" id="segBar2" style="width: 0%; background: #FFD60A;"></div>
+          <div class="dist-seg" id="segBar3" style="width: 0%; background: #30D158;"></div>
+          <div class="dist-seg" id="segBar4" style="width: 0%; background: #0A84FF;"></div>
+          <div class="dist-seg" id="segBar5" style="width: 0%; background: #BF5AF2;"></div>
+        </div>
+
+        <div class="dist-legend">
+          <div class="legend-item">
+            <span class="legend-left"><span class="legend-dot" style="background:#FF453A;"></span><span>0–5</span></span>
+            <span class="legend-pct tabular" id="pctB0">0%</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-left"><span class="legend-dot" style="background:#FF9F0A;"></span><span>5–30</span></span>
+            <span class="legend-pct tabular" id="pctB1">0%</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-left"><span class="legend-dot" style="background:#FFD60A;"></span><span>30–60</span></span>
+            <span class="legend-pct tabular" id="pctB2">0%</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-left"><span class="legend-dot" style="background:#30D158;"></span><span>60–80</span></span>
+            <span class="legend-pct tabular" id="pctB3">0%</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-left"><span class="legend-dot" style="background:#0A84FF;"></span><span>80–100</span></span>
+            <span class="legend-pct tabular" id="pctB4">0%</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-left"><span class="legend-dot" style="background:#BF5AF2;"></span><span>100+</span></span>
+            <span class="legend-pct tabular" id="pctB5">0%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 4: G-G Friction Circle & Axis Bars -->
       <section class="card span-2">
         <div class="card-header">
           <span class="card-title" id="lblGGTitle">G-G 摩擦圆 &amp; 车辆三轴投影</span>
@@ -1158,7 +1397,7 @@
         </div>
       </section>
 
-      <!-- Card 4: Full-Width 4-Event State Machine Counters -->
+      <!-- Card 5: Full-Width 4-Event State Machine Counters -->
       <section class="span-2">
         <div class="events-grid">
           <div class="event-tile" id="tileAccel">
@@ -1186,11 +1425,14 @@
     </main>
   </div>
 
-  <!-- Bottom Fixed Master On/Off Switch -->
+  <!-- Bottom Fixed Master On/Off Switch + Split Section Button -->
   <div class="bottom-dock">
     <div class="dock-inner">
       <button class="master-btn start" id="masterToggleBtn" type="button">
         <span id="masterBtnLabel">开始行程</span>
+      </button>
+      <button class="secondary-dock-btn hidden" id="splitSegmentBtn" type="button">
+        记一节
       </button>
       <button class="secondary-dock-btn hidden" id="openLastReportBtn" type="button">
         上次复盘
@@ -1248,7 +1490,7 @@
         <div class="ios-row">
           <div>
             <div class="ios-row-title" id="lblDemoTitle">模拟驾驶测试模式</div>
-            <div class="ios-row-desc" id="lblDemoDesc">无真实传感器或室内调试时，注入逼真加减速/转弯/犹豫信号</div>
+            <div class="ios-row-desc" id="lblDemoDesc">模拟早高峰堵车蠕行、市区行驶与高速巡航速度变化</div>
           </div>
           <label class="ios-switch">
             <input type="checkbox" id="demoModeToggle" />
@@ -1262,7 +1504,7 @@
         <div class="ios-input-wrap">
           <div>
             <div class="ios-row-title" id="lblApiTitle">Gemini AI 教练 API Key</div>
-            <div class="ios-row-desc" id="lblApiDesc">来自 Google AI Studio，仅保存在本地浏览器 localStorage。结束行程后将自动调用 gemini-3.8-flash 生成深度诊断（未填写时默认使用内置本地规则引擎）。</div>
+            <div class="ios-row-desc" id="lblApiDesc">来自 Google AI Studio，仅保存在本地浏览器 localStorage。结束行程后将结合路况与速度区间调用 gemini-2.5-flash 生成深度诊断。</div>
           </div>
           <input
             type="password"
@@ -1295,7 +1537,10 @@
         <div class="report-stat-card">
           <div class="report-stat-label" id="lblRepScore">丝滑度总分</div>
           <div class="report-stat-val tabular" id="repScore">--</div>
-          <div style="margin-top: 6px;"><span class="badge green" id="repFuelBadge">--</span></div>
+          <div style="margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="badge green" id="repFuelBadge">--</span>
+            <span class="badge blue" id="repTrafficBadge">--</span>
+          </div>
         </div>
         <div class="report-stat-card">
           <div class="report-stat-label" id="lblRepDuration">行驶时长 / 里程</div>
@@ -1305,11 +1550,12 @@
         <div class="report-stat-card">
           <div class="report-stat-label" id="lblRepSpeeds">平均 / 最高车速</div>
           <div class="report-stat-val tabular" id="repSpeeds" style="font-size: 20px;">0 / 0 <span style="font-size:12px;color:var(--label-secondary)">km/h</span></div>
+          <div class="ios-row-desc tabular" id="repMovingAvg">行驶均速(去怠速) 0 km/h</div>
         </div>
         <div class="report-stat-card">
-          <div class="report-stat-label" id="lblRepWaste">无效能量损耗</div>
-          <div class="report-stat-val tabular" id="repWaste" style="font-size: 20px;">0.0%</div>
-          <div class="ios-row-desc tabular" id="repBumps">过坎/颠簸 0 次</div>
+          <div class="report-stat-label" id="lblRepWaste">堵车时长 / 60以下</div>
+          <div class="report-stat-val tabular" id="repJamSummary" style="font-size: 18px;">00:00 / 0%</div>
+          <div class="ios-row-desc tabular" id="repWasteSub">无效损耗 0.0% · 过坎 0 次</div>
         </div>
       </div>
 
@@ -1331,6 +1577,24 @@
           <span class="event-count tabular" id="repHesitate">0</span>
           <span class="event-label" id="lblRepHesitate">犹豫操作</span>
         </div>
+      </div>
+
+      <!-- Speed Tiers Breakdown Card -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" id="lblRepSpeedTiersTitle">车速区间分布明细</span>
+          <span class="badge tabular" id="repUnder30Badge">&lt;30: 0%</span>
+        </div>
+        <div class="bucket-list" id="repSpeedBucketsList"></div>
+      </div>
+
+      <!-- Segmented Average Speeds Card -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" id="lblRepSegmentsTitle">分节路段平均车速</span>
+          <span class="badge tabular" id="repSegCountBadge">0 节</span>
+        </div>
+        <div class="segment-list" id="repSegmentsList"></div>
       </div>
 
       <!-- G-Force Distribution Scatter Plot -->
@@ -1373,14 +1637,26 @@
       const STORAGE_API_KEY = "driarhhhh_gemini_api_key";
       const STORAGE_DEMO_KEY = "driarhhhh_demo_mode";
       const STORAGE_LANG_KEY = "driarhhhh_lang";
+      const AUTO_SEGMENT_SEC = 120; // Auto-slice every 2 minutes if user doesn't manually split
+
+      // 7 granular speed buckets for exact stats (<30 split into idle + crawl, then 30-60, 60-80, 80-100, 100-120, 120+)
+      const SPEED_TIERS = [
+        { id: "idle", min: 0, max: 5, color: "#FF453A", zh: "0–5 km/h (怠速/红灯)", en: "0–5 km/h (Idle / Stop)" },
+        { id: "crawl", min: 5, max: 30, color: "#FF9F0A", zh: "5–30 km/h (拥堵蠕行)", en: "5–30 km/h (Heavy Crawl)" },
+        { id: "city", min: 30, max: 60, color: "#FFD60A", zh: "30–60 km/h (市区常规)", en: "30–60 km/h (City Pace)" },
+        { id: "suburb", min: 60, max: 80, color: "#30D158", zh: "60–80 km/h (畅通快速)", en: "60–80 km/h (Fast Flow)" },
+        { id: "cruise", min: 80, max: 100, color: "#0A84FF", zh: "80–100 km/h (高速巡航)", en: "80–100 km/h (Highway Cruise)" },
+        { id: "fast", min: 100, max: 120, color: "#5E5CE6", zh: "100–120 km/h (高速快跑)", en: "100–120 km/h (Fast Highway)" },
+        { id: "over", min: 120, max: 999, color: "#BF5AF2", zh: ">120 km/h (超高速区间)", en: ">120 km/h (High-Speed)" }
+      ];
 
       const I18N = {
         zh: {
-          pageTitle: "DriArhhhh — 车载驾驶评估",
+          pageTitle: "DriArhhhh — 车载驾驶与路况评估",
           idlePrompt: "待命 · 固定手机后点击下方开始行程",
-          recPrompt: "记录中 · 实时平滑监测驾驶姿态与能耗",
+          recPrompt: "记录中 · 实时监测驾驶平顺度与交通路况",
           calibratingPrompt: "请保持车辆静止 1 秒，正在采集重力基准矢量...",
-          endedPrompt: "行程已结束 · 可查看复盘报告",
+          endedPrompt: "行程已结束 · 可查看路况与驾驶复盘",
           oledChip: "暗屏",
           scoreTitle: "丝滑度评分",
           energyWaste: "无效能耗",
@@ -1394,7 +1670,12 @@
           gpsRestricted: "GPS 受限",
           gpsSim: "模拟 GPS",
           distance: "里程",
-          maxSpeed: "极速",
+          avgSpeedLive: "全程均速",
+          trafficTitle: "实时路况与速度区间分布",
+          trafficIdle: "等待发车",
+          jamTimeTitle: "堵车/低速(<30)",
+          under60Title: "60km/h以下占比",
+          segPaceTitle: "本节路段均速",
           ggTitle: "G-G 摩擦圆 & 车辆三轴投影",
           peakG: (g) => `峰值 ${g}g`,
           lonAxis: "纵向 (加速/刹车)",
@@ -1413,6 +1694,7 @@
           btnStart: "开始行程",
           btnCalib: "静止校准 1 秒...",
           btnStop: "结束行程",
+          btnSplitSeg: "记一节",
           btnLastReport: "上次复盘",
           oledRec: "采集中",
           oledCalib: "校准中",
@@ -1422,36 +1704,49 @@
           done: "完成",
           close: "关闭",
           langTitle: "界面语言 / Language",
-          langDesc: "切换仪表盘、复盘报告及 AI 诊断语言",
+          langDesc: "切换仪表盘、路况分析及 AI 诊断语言",
           setOledTitle: "切换纯黑 OLED 伪息屏省电模式",
           setOledDesc: "纯黑 #000000 遮罩并暂停 Canvas 渲染，保持前台传感器持续采集",
           setOledAction: "开启 ›",
           demoTitle: "模拟驾驶测试模式",
-          demoDesc: "无真实传感器或室内调试时，注入逼真加减速/转弯/犹豫信号",
+          demoDesc: "模拟早高峰堵车蠕行、市区行驶与高速巡航速度变化",
           apiTitle: "Gemini AI 教练 API Key",
-          apiDesc: "来自 Google AI Studio，仅保存在本地浏览器 localStorage。结束行程后自动调用 gemini-3.8-flash 生成深度诊断（未填写时默认使用内置本地规则引擎）。",
+          apiDesc: "来自 Google AI Studio，仅保存在本地浏览器 localStorage。结束行程后将结合路况与速度区间调用 gemini-2.5-flash 生成深度诊断。",
           saveKey: "保存 Key",
           clearKey: "清除",
-          reportTitle: "行程驾驶复盘",
+          reportTitle: "行程路况与驾驶复盘",
           repScore: "丝滑度总分",
           repDuration: "行驶时长 / 里程",
           repSpeeds: "平均 / 最高车速",
-          repWaste: "无效能量损耗",
-          repBumps: (n) => `过坎/颠簸 ${n} 次`,
-          scatterTitle: "G 值分布散点图 (横向 × 纵向)",
+          repMovingAvg: (v) => `行驶均速(去怠速) ${v} km/h`,
+          repWasteTitle: "堵车(<30) / 60以下",
+          repWasteSub: (w, b) => `无效损耗 ${w}% · 过坎 ${b} 次`,
+          repSpeedTiersTitle: "车速区间分布明细",
+          repSegmentsTitle: "分节路段平均车速",
+          repSegCount: (n) => `共 ${n} 节`,
           samplePoints: (n) => `${n} 点`,
+          scatterTitle: "G 值分布散点图 (横向 × 纵向)",
           aiTitle: "Gemini AI 驾驶教练诊断",
           localEngine: "本地引擎",
           aiPreparing: "准备分析本次行程...",
-          aiLoading: "Gemini AI 教练正在诊断本趟行程数据...",
+          aiLoading: "Gemini AI 教练正在结合路况与G值诊断...",
           exportJson: "导出 JSON 数据",
           copyReport: "一键复制分析文本",
           fuelLabels: ["极省", "正常", "偏高", "油老虎"],
+          trafficStates: {
+            jam: "重度拥堵",
+            city: "市区缓行",
+            suburb: "畅通快速",
+            highway: "高速巡航"
+          },
+          segItemTitle: (idx, reason) => `第 ${idx} 节${reason === "manual" ? " (手动分段)" : ""}`,
+          segItemMeta: (dur, dist, evs) => `时长 ${dur} · ${dist} km · 急躁动作 ${evs} 次`,
           flashAccel: (g) => `急加速 +${g}g`,
           flashBrake: (g) => `急刹车 ${g}g`,
           flashTurn: (dir, g) => `${dir === "R" ? "右" : "左"}急转弯 ${g}g`,
           flashHesitate: "犹豫操作：2.5秒内先加速后紧接急刹",
           flashCalDone: (n) => `姿态校准完成 (${n} 帧) · 开始监测`,
+          toastSegSplit: (n) => `已记录第 ${n} 节路段，开始下一节统计`,
           toastPermFail: "请求传感器权限失败",
           toastPermDenied: "请在 Safari 设置中允许动作与方向访问",
           toastNoSensor: "未检测到硬件加速度传感器，可于设置开启演示模式",
@@ -1461,16 +1756,16 @@
           toastDemoOn: "已开启模拟驾驶测试模式",
           toastDemoOff: "已切换为真实车载传感器",
           toastExported: "已触发 JSON 数据导出",
-          toastCopied: "已复制行程分析文本",
+          toastCopied: "已复制行程与路况分析文本",
           toastCopyFail: "复制失败，请手动长按选择",
-          fallbackApiHint: "提示：当前展示的是内置规则引擎的基础评估。在右上角设置中填入 Google AI Studio Gemini API Key 后，可调用 gemini-3.8-flash 进行深度分析。"
+          fallbackApiHint: "提示：当前展示的是内置路况与脚法规则引擎评估。填入 Google AI Studio Gemini API Key 后可生成深度教练诊断。"
         },
         en: {
-          pageTitle: "DriArhhhh — Driving Coach",
+          pageTitle: "DriArhhhh — Driving & Traffic Coach",
           idlePrompt: "Standby · Mount phone & tap Start Trip below",
-          recPrompt: "Recording · Live smoothness & fuel efficiency monitor",
+          recPrompt: "Recording · Monitoring smoothness & traffic pace",
           calibratingPrompt: "Keep vehicle still for 1s to calibrate gravity vector...",
-          endedPrompt: "Trip ended · View post-trip analysis",
+          endedPrompt: "Trip ended · View traffic & driving review",
           oledChip: "Dim",
           scoreTitle: "Smoothness",
           energyWaste: "Wasted Energy",
@@ -1484,7 +1779,12 @@
           gpsRestricted: "GPS Denied",
           gpsSim: "Demo GPS",
           distance: "Distance",
-          maxSpeed: "Top Speed",
+          avgSpeedLive: "Avg Speed",
+          trafficTitle: "Traffic Condition & Speed Tiers",
+          trafficIdle: "Waiting",
+          jamTimeTitle: "Jam/Slow (<30)",
+          under60Title: "Under 60 km/h",
+          segPaceTitle: "Current Leg Avg",
           ggTitle: "G-G Friction Circle & 3-Axis Projection",
           peakG: (g) => `Peak ${g}g`,
           lonAxis: "Longitudinal (Accel / Brake)",
@@ -1503,6 +1803,7 @@
           btnStart: "Start Trip",
           btnCalib: "Calibrating 1s...",
           btnStop: "End Trip",
+          btnSplitSeg: "Split Leg",
           btnLastReport: "Last Report",
           oledRec: "Recording",
           oledCalib: "Calibrating",
@@ -1512,36 +1813,49 @@
           done: "Done",
           close: "Close",
           langTitle: "Language / 界面语言",
-          langDesc: "Switch dashboard, report & AI coach language",
+          langDesc: "Switch dashboard, traffic review & AI coach language",
           setOledTitle: "Pure Black OLED Dim Mode",
           setOledDesc: "Black #000000 overlay & pauses canvas rendering while keeping sensors active",
           setOledAction: "Enable ›",
           demoTitle: "Simulated Driving Demo Mode",
-          demoDesc: "Inject realistic accel, braking, turns & hesitation signals for indoor testing",
+          demoDesc: "Simulates rush-hour traffic crawl, city driving & highway cruising speeds",
           apiTitle: "Gemini AI Coach API Key",
-          apiDesc: "From Google AI Studio, stored locally in browser localStorage. Calls gemini-3.8-flash on trip end (uses built-in rule engine if empty).",
+          apiDesc: "From Google AI Studio, stored locally in browser localStorage. Analyzes traffic tiers, leg speeds & G-forces via gemini-2.5-flash.",
           saveKey: "Save Key",
           clearKey: "Clear",
-          reportTitle: "Post-Trip Driving Review",
+          reportTitle: "Traffic & Driving Review",
           repScore: "Smoothness Score",
           repDuration: "Duration / Distance",
           repSpeeds: "Avg / Top Speed",
-          repWaste: "Wasted Energy",
-          repBumps: (n) => `Road Bumps: ${n}`,
-          scatterTitle: "G-Force Scatter Plot (Lateral × Longitudinal)",
+          repMovingAvg: (v) => `Moving Avg (excl. idle) ${v} km/h`,
+          repWasteTitle: "Jam (<30) / Under 60",
+          repWasteSub: (w, b) => `Wasted ${w}% · Bumps ${b}`,
+          repSpeedTiersTitle: "Speed Tier Breakdown",
+          repSegmentsTitle: "Section-by-Section Average Speed",
+          repSegCount: (n) => `${n} legs`,
           samplePoints: (n) => `${n} pts`,
+          scatterTitle: "G-Force Scatter Plot (Lateral × Longitudinal)",
           aiTitle: "Gemini AI Driving Coach",
           localEngine: "Local Engine",
           aiPreparing: "Preparing trip analysis...",
-          aiLoading: "Gemini AI Coach is analyzing your telemetry...",
+          aiLoading: "Gemini AI Coach is analyzing traffic & telemetry...",
           exportJson: "Export JSON",
           copyReport: "Copy Summary",
           fuelLabels: ["Eco Pro", "Normal", "High", "Gas Guzzler"],
+          trafficStates: {
+            jam: "Heavy Traffic",
+            city: "City Flow",
+            suburb: "Fast Arterial",
+            highway: "Highway Cruise"
+          },
+          segItemTitle: (idx, reason) => `Leg ${idx}${reason === "manual" ? " (Manual)" : ""}`,
+          segItemMeta: (dur, dist, evs) => `${dur} · ${dist} km · ${evs} harsh events`,
           flashAccel: (g) => `Hard Accel +${g}g`,
           flashBrake: (g) => `Hard Brake ${g}g`,
           flashTurn: (dir, g) => `Sharp ${dir === "R" ? "Right" : "Left"} Turn ${g}g`,
           flashHesitate: "Hesitation: Gas followed by brake within 2.5s",
           flashCalDone: (n) => `Calibrated (${n} frames) · Monitoring`,
+          toastSegSplit: (n) => `Leg ${n} saved; starting next leg`,
           toastPermFail: "Sensor permission request failed",
           toastPermDenied: "Please allow Motion & Orientation access in Safari settings",
           toastNoSensor: "No accelerometer detected; enable Demo Mode in Settings",
@@ -1551,9 +1865,9 @@
           toastDemoOn: "Simulated Demo Mode enabled",
           toastDemoOff: "Switched to live vehicle sensors",
           toastExported: "JSON trip data exported",
-          toastCopied: "Trip summary copied to clipboard",
+          toastCopied: "Trip & traffic summary copied",
           toastCopyFail: "Copy failed, please select text manually",
-          fallbackApiHint: "Note: Showing built-in local rule engine feedback. Add a Google AI Studio Gemini API Key in Settings for deep AI coaching."
+          fallbackApiHint: "Note: Showing built-in traffic-aware rule engine evaluation. Add a Google AI Studio Gemini API Key in Settings for deep AI coaching."
         }
       };
 
@@ -1595,11 +1909,22 @@
 
         lblSpeedTitle: document.getElementById("lblSpeedTitle"),
         lblDistance: document.getElementById("lblDistance"),
-        lblMaxSpeed: document.getElementById("lblMaxSpeed"),
+        lblAvgSpeedLive: document.getElementById("lblAvgSpeedLive"),
         speedValue: document.getElementById("speedValue"),
         gpsBadge: document.getElementById("gpsBadge"),
         distanceValue: document.getElementById("distanceValue"),
-        maxSpeedValue: document.getElementById("maxSpeedValue"),
+        avgSpeedLiveValue: document.getElementById("avgSpeedLiveValue"),
+
+        lblTrafficTitle: document.getElementById("lblTrafficTitle"),
+        trafficStateBadge: document.getElementById("trafficStateBadge"),
+        lblJamTimeTitle: document.getElementById("lblJamTimeTitle"),
+        jamTimeValue: document.getElementById("jamTimeValue"),
+        lblUnder60Title: document.getElementById("lblUnder60Title"),
+        under60Value: document.getElementById("under60Value"),
+        lblSegPaceTitle: document.getElementById("lblSegPaceTitle"),
+        currentSegSpeedValue: document.getElementById("currentSegSpeedValue"),
+        segBars: [0, 1, 2, 3, 4, 5].map((i) => document.getElementById(`segBar${i}`)),
+        pctBadges: [0, 1, 2, 3, 4, 5].map((i) => document.getElementById(`pctB${i}`)),
 
         lblGGTitle: document.getElementById("lblGGTitle"),
         lblLonAxis: document.getElementById("lblLonAxis"),
@@ -1635,6 +1960,7 @@
 
         masterBtn: document.getElementById("masterToggleBtn"),
         masterBtnLabel: document.getElementById("masterBtnLabel"),
+        splitSegmentBtn: document.getElementById("splitSegmentBtn"),
         openLastReportBtn: document.getElementById("openLastReportBtn"),
 
         oledOverlay: document.getElementById("oledOverlay"),
@@ -1673,11 +1999,13 @@
         lblRepWaste: document.getElementById("lblRepWaste"),
         repScore: document.getElementById("repScore"),
         repFuelBadge: document.getElementById("repFuelBadge"),
+        repTrafficBadge: document.getElementById("repTrafficBadge"),
         repDuration: document.getElementById("repDuration"),
         repDistance: document.getElementById("repDistance"),
         repSpeeds: document.getElementById("repSpeeds"),
-        repWaste: document.getElementById("repWaste"),
-        repBumps: document.getElementById("repBumps"),
+        repMovingAvg: document.getElementById("repMovingAvg"),
+        repJamSummary: document.getElementById("repJamSummary"),
+        repWasteSub: document.getElementById("repWasteSub"),
         lblRepAccel: document.getElementById("lblRepAccel"),
         lblRepBrake: document.getElementById("lblRepBrake"),
         lblRepTurn: document.getElementById("lblRepTurn"),
@@ -1686,6 +2014,12 @@
         repBrake: document.getElementById("repBrake"),
         repTurn: document.getElementById("repTurn"),
         repHesitate: document.getElementById("repHesitate"),
+        lblRepSpeedTiersTitle: document.getElementById("lblRepSpeedTiersTitle"),
+        repUnder30Badge: document.getElementById("repUnder30Badge"),
+        repSpeedBucketsList: document.getElementById("repSpeedBucketsList"),
+        lblRepSegmentsTitle: document.getElementById("lblRepSegmentsTitle"),
+        repSegCountBadge: document.getElementById("repSegCountBadge"),
+        repSegmentsList: document.getElementById("repSegmentsList"),
         lblScatterTitle: document.getElementById("lblScatterTitle"),
         repSampleCount: document.getElementById("repSampleCount"),
         reportScatterCanvas: document.getElementById("reportScatterCanvas"),
@@ -1748,13 +2082,21 @@
         totalActiveSec: 0,
         smoothnessScore: 100,
 
+        // GPS & Speed Tier Tracking
         currentSpeedKmh: 0,
         maxSpeedKmh: 0,
-        speedSamplesSum: 0,
-        speedSamplesCount: 0,
         distanceKm: 0,
         lastGpsPos: null,
         gpsAccuracyM: null,
+        lastSpeedTickMs: 0,
+        tierSeconds: [0, 0, 0, 0, 0, 0, 0], // matches SPEED_TIERS
+        speedDistanceIntegralKm: 0,
+        movingSeconds: 0,
+        movingDistanceIntegralKm: 0,
+
+        // Section-by-Section (Segmented) Speeds
+        segments: [],
+        activeSegment: null,
 
         orientation: { alpha: null, beta: null, gamma: null },
         lastReport: null,
@@ -1780,7 +2122,13 @@
         el.lblEnergyWaste.textContent = L.energyWaste;
         el.lblSpeedTitle.textContent = L.speedTitle;
         el.lblDistance.textContent = L.distance;
-        el.lblMaxSpeed.textContent = L.maxSpeed;
+        el.lblAvgSpeedLive.textContent = L.avgSpeedLive;
+
+        el.lblTrafficTitle.textContent = L.trafficTitle;
+        el.lblJamTimeTitle.textContent = L.jamTimeTitle;
+        el.lblUnder60Title.textContent = L.under60Title;
+        el.lblSegPaceTitle.textContent = L.segPaceTitle;
+
         el.lblGGTitle.textContent = L.ggTitle;
         el.lblLonAxis.textContent = L.lonAxis;
         el.lblBrakeHint.textContent = L.brakeHint;
@@ -1797,6 +2145,7 @@
         el.lblEvHesitate.textContent = L.evHesitate;
         el.lblEvHesitateSub.textContent = L.evHesitateSub;
 
+        el.splitSegmentBtn.textContent = L.btnSplitSeg;
         el.openLastReportBtn.textContent = L.btnLastReport;
         el.oledHintText.textContent = L.oledHint;
 
@@ -1819,11 +2168,13 @@
         el.lblRepScore.textContent = L.repScore;
         el.lblRepDuration.textContent = L.repDuration;
         el.lblRepSpeeds.textContent = L.repSpeeds;
-        el.lblRepWaste.textContent = L.repWaste;
+        el.lblRepWaste.textContent = L.repWasteTitle;
         el.lblRepAccel.textContent = L.evAccel;
         el.lblRepBrake.textContent = L.evBrake;
         el.lblRepTurn.textContent = L.evTurn;
         el.lblRepHesitate.textContent = L.evHesitate;
+        el.lblRepSpeedTiersTitle.textContent = L.repSpeedTiersTitle;
+        el.lblRepSegmentsTitle.textContent = L.repSegmentsTitle;
         el.lblScatterTitle.textContent = L.scatterTitle;
         el.lblAiTitle.textContent = L.aiTitle;
         el.exportJsonBtn.textContent = L.exportJson;
@@ -1883,6 +2234,13 @@
         return `${h}:${m}:${s}`;
       }
 
+      function formatShortMinSec(sec) {
+        const sTotal = Math.max(0, Math.round(sec));
+        const m = String(Math.floor(sTotal / 60)).padStart(2, "0");
+        const s = String(sTotal % 60).padStart(2, "0");
+        return `${m}:${s}`;
+      }
+
       function updateLocalClock() {
         const now = new Date();
         const hh = String(now.getHours()).padStart(2, "0");
@@ -1892,13 +2250,129 @@
         el.oledLocalTime.textContent = txt;
       }
 
+      function createNewActiveSegment(nowMs) {
+        return {
+          index: state.segments.length + 1,
+          startMs: nowMs,
+          durationSec: 0,
+          distanceIntegralKm: 0,
+          maxSpeedKmh: 0,
+          harshEvents: 0
+        };
+      }
+
+      function commitActiveSegment(nowMs, reason = "auto") {
+        const seg = state.activeSegment;
+        if (!seg) return;
+        const durSec = Math.max(seg.durationSec, (nowMs - seg.startMs) / 1000);
+        if (durSec >= 3) {
+          const avgKmh = durSec > 0 ? (seg.distanceIntegralKm / (durSec / 3600)) : 0;
+          state.segments.push({
+            index: seg.index,
+            reason,
+            durationSec: Number(durSec.toFixed(1)),
+            durationFormatted: formatShortMinSec(durSec),
+            distanceKm: Number(seg.distanceIntegralKm.toFixed(3)),
+            avgSpeedKmh: Number(avgKmh.toFixed(1)),
+            maxSpeedKmh: Number(seg.maxSpeedKmh.toFixed(1)),
+            harshEvents: seg.harshEvents,
+            conditionKey: classifyTrafficFromSpeed(avgKmh)
+          });
+        }
+        state.activeSegment = createNewActiveSegment(nowMs);
+      }
+
+      function classifyTrafficFromSpeed(avgKmh, under30Pct = null) {
+        if (under30Pct !== null && under30Pct >= 45) return "jam";
+        if (avgKmh < 26) return "jam";
+        if (avgKmh < 52) return "city";
+        if (avgKmh < 78) return "suburb";
+        return "highway";
+      }
+
+      // Accumulate time spent in each speed tier + current segment integration (runs at 4Hz)
+      function integrateSpeedBuckets(nowMs) {
+        if (state.phase !== "RECORDING") return;
+        if (!state.lastSpeedTickMs) {
+          state.lastSpeedTickMs = nowMs;
+          return;
+        }
+        const dtSec = clamp((nowMs - state.lastSpeedTickMs) / 1000, 0, 2.0);
+        state.lastSpeedTickMs = nowMs;
+        if (dtSec <= 0) return;
+
+        const spd = state.currentSpeedKmh;
+        let idx = SPEED_TIERS.findIndex((tier) => spd >= tier.min && spd < tier.max);
+        if (idx === -1) idx = SPEED_TIERS.length - 1;
+        state.tierSeconds[idx] += dtSec;
+
+        const stepKm = (spd * dtSec) / 3600;
+        state.speedDistanceIntegralKm += stepKm;
+        if (spd > 5) {
+          state.movingSeconds += dtSec;
+          state.movingDistanceIntegralKm += stepKm;
+        }
+
+        if (state.activeSegment) {
+          state.activeSegment.durationSec += dtSec;
+          state.activeSegment.distanceIntegralKm += stepKm;
+          if (spd > state.activeSegment.maxSpeedKmh) {
+            state.activeSegment.maxSpeedKmh = spd;
+          }
+          if (state.activeSegment.durationSec >= AUTO_SEGMENT_SEC) {
+            commitActiveSegment(nowMs, "auto");
+          }
+        }
+      }
+
+      function computeTrafficAnalytics(tierSeconds, totalSec, overallAvgKmh, movingAvgKmh) {
+        const safeTotal = Math.max(0.001, totalSec);
+        const pcts = tierSeconds.map((s) => (s / safeTotal) * 100);
+        const idleSec = tierSeconds[0];
+        const crawlSec = tierSeconds[1];
+        const under30Sec = idleSec + crawlSec;
+        const under30Pct = (under30Sec / safeTotal) * 100;
+        const under60Sec = under30Sec + tierSeconds[2];
+        const under60Pct = (under60Sec / safeTotal) * 100;
+
+        // Combine 100-120 & 120+ for compact 6-segment live bar while preserving all 7 tiers in report
+        const liveSixPcts = [
+          pcts[0],
+          pcts[1],
+          pcts[2],
+          pcts[3],
+          pcts[4],
+          pcts[5] + pcts[6]
+        ];
+
+        const conditionKey = totalSec < 4 ? "idle" : classifyTrafficFromSpeed(overallAvgKmh, under30Pct);
+
+        return {
+          totalSec: Number(totalSec.toFixed(1)),
+          tierSeconds: tierSeconds.map((s) => Number(s.toFixed(1))),
+          tierPcts: pcts.map((p) => Number(p.toFixed(1))),
+          liveSixPcts,
+          idleSec: Number(idleSec.toFixed(1)),
+          crawlSec: Number(crawlSec.toFixed(1)),
+          under30Sec: Number(under30Sec.toFixed(1)),
+          under30Pct: Number(under30Pct.toFixed(1)),
+          under60Sec: Number(under60Sec.toFixed(1)),
+          under60Pct: Number(under60Pct.toFixed(1)),
+          overallAvgKmh: Number(overallAvgKmh.toFixed(1)),
+          movingAvgKmh: Number(movingAvgKmh.toFixed(1)),
+          conditionKey
+        };
+      }
+
       function updateTimerDisplay() {
+        const nowMs = Date.now();
         if (state.phase === "IDLE") {
           el.tripTimer.textContent = "00:00:00";
           el.oledTimerDisplay.textContent = "00:00:00";
           return;
         }
-        const elapsed = Date.now() - state.tripStartMs;
+        integrateSpeedBuckets(nowMs);
+        const elapsed = nowMs - state.tripStartMs;
         const formatted = formatDuration(elapsed);
         el.tripTimer.textContent = formatted;
         el.oledTimerDisplay.textContent = formatted;
@@ -1967,11 +2441,17 @@
 
         state.currentSpeedKmh = 0;
         state.maxSpeedKmh = 0;
-        state.speedSamplesSum = 0;
-        state.speedSamplesCount = 0;
         state.distanceKm = 0;
         state.lastGpsPos = null;
         state.gpsAccuracyM = null;
+        state.lastSpeedTickMs = 0;
+        state.tierSeconds = [0, 0, 0, 0, 0, 0, 0];
+        state.speedDistanceIntegralKm = 0;
+        state.movingSeconds = 0;
+        state.movingDistanceIntegralKm = 0;
+
+        state.segments = [];
+        state.activeSegment = null;
 
         renderDashboardValues();
       }
@@ -1984,13 +2464,29 @@
         return { label: labels[3], cls: "red", color: "#FF453A" };
       }
 
+      function getTrafficBadgeMeta(conditionKey) {
+        const L = t();
+        if (conditionKey === "idle") return { label: L.trafficIdle, cls: "blue" };
+        if (conditionKey === "jam") return { label: L.trafficStates.jam, cls: "red" };
+        if (conditionKey === "city") return { label: L.trafficStates.city, cls: "orange" };
+        if (conditionKey === "suburb") return { label: L.trafficStates.suburb, cls: "green" };
+        return { label: L.trafficStates.highway, cls: "purple" };
+      }
+
       function recomputeScoreAndFuel() {
+        const totalBucketSec = state.tierSeconds.reduce((a, b) => a + b, 0);
+        const under30Ratio = totalBucketSec > 5
+          ? (state.tierSeconds[0] + state.tierSeconds[1]) / totalBucketSec
+          : 0;
+        // Traffic-aware forgiveness: heavy stop-and-go congestion reduces braking penalty slightly
+        const jamDiscount = under30Ratio > 0.45 ? 0.78 : under30Ratio > 0.25 ? 0.9 : 1.0;
+
         const discretePenalty =
-          state.counts.accel * 5.0 +
-          state.counts.brake * 6.0 +
-          state.counts.turn * 4.5 +
-          state.counts.hesitate * 8.0 +
-          state.counts.bump * 0.8;
+          (state.counts.accel * 5.0 +
+            state.counts.brake * 6.0 * jamDiscount +
+            state.counts.turn * 4.5 +
+            state.counts.hesitate * 8.0 * jamDiscount +
+            state.counts.bump * 0.8);
 
         const durationFactor = Math.max(1, state.totalActiveSec / 180);
         const adjustedEventPenalty = discretePenalty / Math.pow(durationFactor, 0.45);
@@ -2028,6 +2524,9 @@
 
       function recordEvent(type, valueG, label, level, tileEl) {
         state.counts[type] += 1;
+        if (state.activeSegment) {
+          state.activeSegment.harshEvents += 1;
+        }
         state.eventsLog.push({
           t: Date.now() - state.tripStartMs,
           type,
@@ -2238,15 +2737,19 @@
 
       function finalizeCalibration() {
         const L = t();
+        const nowMs = Date.now();
         state.basis = buildVehicleBasis(state.calibSamples);
         state.phase = "RECORDING";
-        state.lastMotionMs = Date.now();
+        state.lastMotionMs = nowMs;
+        state.lastSpeedTickMs = nowMs;
+        state.activeSegment = createNewActiveSegment(nowMs);
 
         el.statusDot.className = "status-dot recording";
         el.oledStatusDot.className = "oled-dot";
         el.oledStateLabel.textContent = L.oledRec;
         el.masterBtn.className = "master-btn stop";
         el.masterBtnLabel.textContent = L.btnStop;
+        el.splitSegmentBtn.classList.remove("hidden");
 
         triggerAlertFlash(L.flashCalDone(state.calibSamples.length), "cal");
       }
@@ -2313,8 +2816,6 @@
               if (state.currentSpeedKmh > state.maxSpeedKmh) {
                 state.maxSpeedKmh = state.currentSpeedKmh;
               }
-              state.speedSamplesSum += state.currentSpeedKmh;
-              state.speedSamplesCount += 1;
             }
           },
           () => {
@@ -2351,9 +2852,10 @@
         } catch (_) {}
       }
 
+      // Rich Demo Signal Simulator covering traffic jam, city flow, and highway cruise
       function startDemoLoop() {
         let simT = 0;
-        let simSpeed = 28;
+        let simSpeed = 12;
         state.demoIntervalId = setInterval(() => {
           const nowMs = Date.now();
           if (state.phase === "CALIBRATING") {
@@ -2366,30 +2868,37 @@
           if (state.phase !== "RECORDING") return;
 
           simT += 0.05;
-          let lonG = 0.04 * Math.sin(simT * 0.9);
-          let latG = 0.05 * Math.cos(simT * 0.7);
-          let vertG = 0.03 * Math.sin(simT * 7.5);
+          let lonG = 0.03 * Math.sin(simT * 0.9);
+          let latG = 0.04 * Math.cos(simT * 0.7);
+          let vertG = 0.025 * Math.sin(simT * 7.5);
 
-          const phaseMod = simT % 24;
-          if (phaseMod > 4 && phaseMod < 5.2) {
-            lonG = 0.39;
-            simSpeed = Math.min(78, simSpeed + 1.2);
-          } else if (phaseMod > 8.5 && phaseMod < 9.3) {
-            lonG = 0.22;
-            simSpeed += 0.3;
-          } else if (phaseMod > 10.2 && phaseMod < 11.2) {
-            lonG = -0.38;
-            simSpeed = Math.max(18, simSpeed - 1.5);
-          } else if (phaseMod > 15 && phaseMod < 16.4) {
-            latG = 0.44;
+          const cycle = simT % 36;
+          if (cycle < 9) {
+            // Traffic jam / red light crawl (0-25 km/h)
+            simSpeed = cycle < 3.5 ? 0 : clamp(14 + 8 * Math.sin(simT * 1.4), 3, 26);
+          } else if (cycle < 21) {
+            // City pace (35-58 km/h) with occasional maneuvers
+            simSpeed = clamp(46 + 10 * Math.sin(simT * 0.6), 32, 59);
+            if (cycle > 11 && cycle < 12.1) {
+              lonG = 0.38;
+            } else if (cycle > 14.5 && cycle < 15.2) {
+              lonG = 0.22; // hesitation accel
+            } else if (cycle > 16.0 && cycle < 16.9) {
+              lonG = -0.37; // hesitation brake
+            }
+          } else if (cycle < 29) {
+            // Fast suburban / arterial (62-78 km/h)
+            simSpeed = clamp(70 + 7 * Math.cos(simT * 0.5), 61, 79);
+            if (cycle > 24 && cycle < 25.3) {
+              latG = 0.43; // sharp right turn
+            }
           } else {
-            simSpeed = clamp(simSpeed + (Math.random() - 0.48) * 0.8, 22, 68);
+            // Highway cruise (88-108 km/h)
+            simSpeed = clamp(96 + 9 * Math.sin(simT * 0.4), 84, 112);
           }
 
           state.currentSpeedKmh = simSpeed;
           if (simSpeed > state.maxSpeedKmh) state.maxSpeedKmh = simSpeed;
-          state.speedSamplesSum += simSpeed;
-          state.speedSamplesCount += 1;
           state.distanceKm += (simSpeed / 3600) * 0.05;
           el.gpsBadge.textContent = t().gpsSim;
           el.gpsBadge.className = "badge blue";
@@ -2446,6 +2955,7 @@
         el.oledStateLabel.textContent = L.oledCalib;
         el.masterBtn.className = "master-btn calibrating";
         el.masterBtnLabel.textContent = L.btnCalib;
+        el.splitSegmentBtn.classList.add("hidden");
         el.openLastReportBtn.classList.add("hidden");
         el.alertText.textContent = L.calibratingPrompt;
 
@@ -2479,8 +2989,12 @@
       function stopTrip() {
         if (state.phase === "IDLE") return;
         const L = t();
+        const nowMs = Date.now();
 
-        const durationMs = Date.now() - state.tripStartMs;
+        integrateSpeedBuckets(nowMs);
+        commitActiveSegment(nowMs, "end");
+
+        const durationMs = nowMs - state.tripStartMs;
         state.phase = "IDLE";
 
         if (state.motionAttached) {
@@ -2506,15 +3020,27 @@
         el.oledStateLabel.textContent = L.oledIdle;
         el.masterBtn.className = "master-btn start";
         el.masterBtnLabel.textContent = L.btnStart;
+        el.splitSegmentBtn.classList.add("hidden");
         el.alertText.textContent = L.endedPrompt;
 
         if (state.isOledMode) {
           setOledMode(false);
         }
 
-        const avgSpeed = state.speedSamplesCount > 0
-          ? state.speedSamplesSum / state.speedSamplesCount
-          : (durationMs > 3000 ? (state.distanceKm / (durationMs / 3600000)) : 0);
+        const totalBucketSec = state.tierSeconds.reduce((a, b) => a + b, 0);
+        const effectiveSec = Math.max(totalBucketSec, durationMs / 1000);
+        const effectiveDistKm = Math.max(state.distanceKm, state.speedDistanceIntegralKm);
+        const overallAvgKmh = effectiveSec > 2 ? (effectiveDistKm / (effectiveSec / 3600)) : 0;
+        const movingAvgKmh = state.movingSeconds > 2
+          ? (state.movingDistanceIntegralKm / (state.movingSeconds / 3600))
+          : overallAvgKmh;
+
+        const trafficAnalytics = computeTrafficAnalytics(
+          state.tierSeconds,
+          effectiveSec,
+          overallAvgKmh,
+          movingAvgKmh
+        );
 
         const wastePct = state.totalActiveSec > 1
           ? clamp((state.wastedEnergyIntegral / state.totalActiveSec) * 100, 0, 99.9)
@@ -2525,14 +3051,17 @@
           endedAt: new Date().toISOString(),
           durationMs,
           durationFormatted: formatDuration(durationMs),
-          distanceKm: Number(state.distanceKm.toFixed(3)),
-          avgSpeedKmh: Number(avgSpeed.toFixed(1)),
+          distanceKm: Number(effectiveDistKm.toFixed(3)),
+          avgSpeedKmh: trafficAnalytics.overallAvgKmh,
+          movingAvgSpeedKmh: trafficAnalytics.movingAvgKmh,
           maxSpeedKmh: Number(state.maxSpeedKmh.toFixed(1)),
           smoothnessScore: state.smoothnessScore,
           fuelRating: getFuelInfo(state.smoothnessScore).label,
           wastedEnergyPct: Number(wastePct.toFixed(1)),
           peakG: Number(state.peakG.toFixed(3)),
           counts: { ...state.counts },
+          traffic: trafficAnalytics,
+          segments: [...state.segments],
           calibrationBasis: state.basis,
           events: [...state.eventsLog],
           scatterPoints: [...state.scatterPoints],
@@ -2558,9 +3087,37 @@
           : 0;
         el.energyWasteValue.textContent = `${wastePct.toFixed(1)}%`;
 
+        const totalBucketSec = state.tierSeconds.reduce((a, b) => a + b, 0);
+        const effectiveDistKm = Math.max(state.distanceKm, state.speedDistanceIntegralKm);
+        const overallAvgKmh = totalBucketSec > 1 ? (effectiveDistKm / (totalBucketSec / 3600)) : 0;
+        const movingAvgKmh = state.movingSeconds > 1
+          ? (state.movingDistanceIntegralKm / (state.movingSeconds / 3600))
+          : overallAvgKmh;
+
         el.speedValue.textContent = String(Math.round(state.currentSpeedKmh));
-        el.distanceValue.textContent = `${state.distanceKm.toFixed(2)} km`;
-        el.maxSpeedValue.textContent = `${Math.round(state.maxSpeedKmh)} km/h`;
+        el.distanceValue.textContent = `${effectiveDistKm.toFixed(2)} km`;
+        el.avgSpeedLiveValue.textContent = `${Math.round(overallAvgKmh)} km/h`;
+
+        // Live Traffic & Speed Buckets
+        const traffic = computeTrafficAnalytics(state.tierSeconds, totalBucketSec, overallAvgKmh, movingAvgKmh);
+        const tMeta = getTrafficBadgeMeta(traffic.conditionKey);
+        el.trafficStateBadge.textContent = tMeta.label;
+        el.trafficStateBadge.className = `badge ${tMeta.cls}`;
+
+        el.jamTimeValue.textContent = `${formatShortMinSec(traffic.under30Sec)} (${Math.round(traffic.under30Pct)}%)`;
+        el.under60Value.textContent = `${Math.round(traffic.under60Pct)}%`;
+
+        let curSegAvg = 0;
+        if (state.activeSegment && state.activeSegment.durationSec > 0.5) {
+          curSegAvg = state.activeSegment.distanceIntegralKm / (state.activeSegment.durationSec / 3600);
+        }
+        el.currentSegSpeedValue.textContent = `${Math.round(curSegAvg)} km/h`;
+
+        for (let i = 0; i < 6; i++) {
+          const pct = traffic.liveSixPcts[i] || 0;
+          el.segBars[i].style.width = `${pct.toFixed(1)}%`;
+          el.pctBadges[i].textContent = `${Math.round(pct)}%`;
+        }
 
         el.peakGBadge.textContent = L.peakG(state.peakG.toFixed(2));
 
@@ -2816,40 +3373,48 @@
 
       function buildLocalCommentary(rep) {
         const isEn = state.lang === "en";
+        const tr = rep.traffic;
         const lines = [];
+
         if (isEn) {
+          if (tr.conditionKey === "jam") {
+            lines.push(`Traffic Context: Heavy congestion (${tr.under30Pct}% under 30 km/h, idle ${formatShortMinSec(tr.idleSec)}). Frequent stop-and-go makes fuel efficiency harder, so focus on gentle creep without tailgating.`);
+          } else if (tr.conditionKey === "highway") {
+            lines.push(`Traffic Context: Highway cruise dominant (overall avg ${rep.avgSpeedKmh} km/h, moving avg ${rep.movingAvgSpeedKmh} km/h).`);
+          } else {
+            lines.push(`Traffic Context: Mixed urban/arterial flow (${tr.under60Pct}% under 60 km/h, moving avg ${rep.movingAvgSpeedKmh} km/h).`);
+          }
+
           if (rep.smoothnessScore >= 88) {
             lines.push("Smooth, linear pedal control throughout the drive with strong forward anticipation and coasting efficiency.");
           } else if (rep.smoothnessScore >= 72) {
             lines.push("Generally steady driving with minor longitudinal or cornering fluctuations; slight room to improve fuel economy.");
           } else {
-            lines.push("Frequent G-force spikes detected. Abrupt throttle-to-brake transitions reduced passenger comfort and fuel efficiency.");
+            lines.push("Frequent G-force spikes detected relative to traffic pace. Abrupt throttle-to-brake transitions hurt comfort and fuel economy.");
           }
+
           if (rep.counts.hesitate > 0) {
-            lines.push(`Detected ${rep.counts.hesitate} hesitation event(s) (throttle followed by brake within 2.5s). Increase following distance and coast earlier.`);
-          }
-          if (rep.counts.brake > 0) {
-            lines.push(`Recorded ${rep.counts.brake} hard brake(s). Lift off throttle earlier before intersections and apply progressive braking.`);
-          }
-          if (rep.counts.turn > 0) {
-            lines.push(`Recorded ${rep.counts.turn} sharp turn(s). Complete deceleration before turn-in rather than braking mid-corner.`);
+            lines.push(`Detected ${rep.counts.hesitate} hesitation event(s) (gas followed by brake within 2.5s). Leave a wider gap in slow traffic and coast early.`);
           }
         } else {
-          if (rep.smoothnessScore >= 88) {
-            lines.push("整体驾驶极为线性平稳，提前预判路况意识优秀，惯性滑行利用充分。");
-          } else if (rep.smoothnessScore >= 72) {
-            lines.push("整体驾驶风格较为稳健，偶发加减速波动，仍有小幅节油与舒适性提升空间。");
+          if (tr.conditionKey === "jam") {
+            lines.push(`路况判读：本趟属于**重度拥堵工况**（30 km/h 以下占比达 ${tr.under30Pct}%，其中怠速红灯 ${formatShortMinSec(tr.idleSec)}）。走走停停本就偏费油，算法已自动放宽低速轻刹扣分。`);
+          } else if (tr.conditionKey === "highway") {
+            lines.push(`路况判读：本趟以**高速巡航**为主（全程均速 ${rep.avgSpeedKmh} km/h，去除怠速后行驶均速 ${rep.movingAvgSpeedKmh} km/h）。`);
           } else {
-            lines.push("本趟行程纵向与横向 G 值波动频繁，加减速衔接偏急促，乘客舒适度与燃油经济性受损明显。");
+            lines.push(`路况判读：本趟以**市区/快速路混合通勤**为主（60 km/h 以下占比 ${tr.under60Pct}%，行驶均速 ${rep.movingAvgSpeedKmh} km/h）。`);
           }
+
+          if (rep.smoothnessScore >= 88) {
+            lines.push("结合当前路况，你的油门与刹车衔接极为线性平稳，提前预判与惯性滑行利用非常到位。");
+          } else if (rep.smoothnessScore >= 72) {
+            lines.push("整体控车稳健，偶发加减速小幅波动，在减速带与红绿灯前可进一步提前收油滑行。");
+          } else {
+            lines.push("在当前车速节奏下纵向与横向 G 值波动偏频，急给油后紧接刹车的比例较高，舒适度与油耗均有明显优化空间。");
+          }
+
           if (rep.counts.hesitate > 0) {
-            lines.push(`检测到 ${rep.counts.hesitate} 次“犹豫操作”（2.5秒内先给油后紧接刹车），这是最耗油且易晕车的操作，建议拉大跟车距离、善用松油门滑行。`);
-          }
-          if (rep.counts.brake > 0) {
-            lines.push(`出现 ${rep.counts.brake} 次急刹车，建议在路口与前车减速时提前收油并采用分段式轻柔制动。`);
-          }
-          if (rep.counts.turn > 0) {
-            lines.push(`出现 ${rep.counts.turn} 次急转弯，入弯前应提前完成减速，避免弯中重刹或猛打方向。`);
+            lines.push(`检测到 ${rep.counts.hesitate} 次“犹豫操作”（2.5秒内先给油后紧接刹车），拥堵跟车时建议拉大一点车距，用松油门代替频繁点刹。`);
           }
         }
         return lines.join("\n\n");
@@ -2857,26 +3422,30 @@
 
       function buildReportSummaryText(rep, aiText) {
         const fuelLabel = getFuelInfo(rep.smoothnessScore).label;
+        const trafficLabel = getTrafficBadgeMeta(rep.traffic.conditionKey).label;
+        const tr = rep.traffic;
         if (state.lang === "en") {
           return [
-            `[DriArhhhh Driving Evaluation Report]`,
+            `[DriArhhhh Traffic & Driving Report]`,
             `Duration: ${rep.durationFormatted} | Distance: ${rep.distanceKm.toFixed(2)} km`,
-            `Speed: Avg ${rep.avgSpeedKmh} km/h / Max ${rep.maxSpeedKmh} km/h`,
+            `Traffic: ${trafficLabel} | Avg ${rep.avgSpeedKmh} km/h (Moving ${rep.movingAvgSpeedKmh} km/h) | Top ${rep.maxSpeedKmh} km/h`,
+            `Speed Tiers: <30 km/h ${tr.under30Pct}% (${formatShortMinSec(tr.under30Sec)}), <60 km/h ${tr.under60Pct}%, 60-80 ${tr.tierPcts[3]}%, 80-100 ${tr.tierPcts[4]}%, 100+ ${(tr.tierPcts[5] + tr.tierPcts[6]).toFixed(1)}%`,
             `Smoothness: ${rep.smoothnessScore}/100 | Fuel Rating: ${fuelLabel} (Wasted Energy ${rep.wastedEnergyPct}%)`,
-            `Events: Hard Accel ${rep.counts.accel}, Hard Brake ${rep.counts.brake}, Sharp Turn ${rep.counts.turn}, Hesitation ${rep.counts.hesitate}, Bumps ${rep.counts.bump}`,
+            `Events: Hard Accel ${rep.counts.accel}, Hard Brake ${rep.counts.brake}, Sharp Turn ${rep.counts.turn}, Hesitation ${rep.counts.hesitate}`,
             ``,
-            `[Diagnosis & Eco-Driving Tips]`,
+            `[Coach Diagnosis]`,
             aiText
           ].join("\n");
         }
         return [
-          `【DriArhhhh 车载驾驶评估报告】`,
+          `【DriArhhhh 车载路况与驾驶评估报告】`,
           `行驶时长：${rep.durationFormatted} | 总里程：${rep.distanceKm.toFixed(2)} km`,
-          `车速表现：均速 ${rep.avgSpeedKmh} km/h / 最高 ${rep.maxSpeedKmh} km/h`,
+          `交通工况：${trafficLabel} | 全程均速 ${rep.avgSpeedKmh} km/h（行驶均速 ${rep.movingAvgSpeedKmh} km/h）| 最高 ${rep.maxSpeedKmh} km/h`,
+          `速度区间：30以下 ${tr.under30Pct}%（${formatShortMinSec(tr.under30Sec)}，含怠速 ${formatShortMinSec(tr.idleSec)}）、60以下 ${tr.under60Pct}%、60–80 ${tr.tierPcts[3]}%、80–100 ${tr.tierPcts[4]}%、100+ ${(tr.tierPcts[5] + tr.tierPcts[6]).toFixed(1)}%`,
           `丝滑度总分：${rep.smoothnessScore}/100 | 费油度评级：${fuelLabel}（无效损耗 ${rep.wastedEnergyPct}%）`,
-          `动作统计：急加速 ${rep.counts.accel} 次、急刹车 ${rep.counts.brake} 次、急转弯 ${rep.counts.turn} 次、犹豫操作 ${rep.counts.hesitate} 次、过坎 ${rep.counts.bump} 次`,
+          `动作统计：急加速 ${rep.counts.accel} 次、急刹车 ${rep.counts.brake} 次、急转弯 ${rep.counts.turn} 次、犹豫操作 ${rep.counts.hesitate} 次`,
           ``,
-          `【驾驶诊断与省油建议】`,
+          `【路况与驾驶诊断】`,
           aiText
         ].join("\n");
       }
@@ -2896,42 +3465,52 @@
           return;
         }
 
-        el.aiModelBadge.textContent = "gemini-3.8-flash";
+        el.aiModelBadge.textContent = "gemini-2.5-flash";
         el.aiAnalysisBox.innerHTML = `<div class="ai-loading"><span class="spinner"></span><span>${escapeHtml(L.aiLoading)}</span></div>`;
+
+        const compactSegments = rep.segments.map((s) => ({
+          leg: s.index,
+          dur: s.durationFormatted,
+          km: s.distanceKm,
+          avgKmh: s.avgSpeedKmh,
+          harsh: s.harshEvents
+        }));
 
         const prompt = state.lang === "en"
           ? [
-              "You are a senior vehicle dynamics engineer and eco-driving coach. Analyze the following sensor telemetry from a real drive and provide a concise, actionable review (under 250 words) with two headings: '### Driving Pain Points' and '### Eco & Smoothness Tips'.",
+              "You are a senior vehicle dynamics engineer and eco-driving coach. Analyze the following sensor & traffic telemetry (including speed tier distribution and section-by-section average speeds) and provide a concise, insightful review (under 260 words) with two headings: '### Traffic & Driving Diagnosis' and '### Eco & Smoothness Tips'.",
               `Telemetry JSON: ${JSON.stringify({
                 duration: rep.durationFormatted,
                 distanceKm: rep.distanceKm,
                 avgSpeedKmh: rep.avgSpeedKmh,
+                movingAvgSpeedKmh: rep.movingAvgSpeedKmh,
                 maxSpeedKmh: rep.maxSpeedKmh,
+                trafficSummary: rep.traffic,
+                legSegments: compactSegments,
                 smoothnessScore: rep.smoothnessScore,
                 wastedEnergyPct: rep.wastedEnergyPct,
-                peakG: rep.peakG,
-                eventsCount: rep.counts,
-                keyEventsTimeline: rep.events.slice(0, 20)
+                eventsCount: rep.counts
               })}`
             ].join("\n\n")
           : [
-              "你是一位资深汽车驾控工程师与节油驾驶教练。请根据以下真实车载传感器采集的行程数据，给出简明、直击痛点的中文诊断（250-350字以内），包含两部分小标题：'### 驾驶痛点诊断' 和 '### 省油与丝滑度优化建议'。",
-              `行程数据 JSON：${JSON.stringify({
+              "你是一位资深汽车驾控工程师与节油驾驶教练。请结合以下真实车载传感器数据（包含各速度区间占比、堵车时长以及分节路段平均车速），给出简明、客观且直击痛点的中文诊断（250-350字以内），包含两部分小标题：'### 路况与驾驶痛点诊断' 和 '### 省油与丝滑度优化建议'。",
+              `行程与路况 JSON：${JSON.stringify({
                 duration: rep.durationFormatted,
                 distanceKm: rep.distanceKm,
                 avgSpeedKmh: rep.avgSpeedKmh,
+                movingAvgSpeedKmh: rep.movingAvgSpeedKmh,
                 maxSpeedKmh: rep.maxSpeedKmh,
+                trafficSummary: rep.traffic,
+                legSegments: compactSegments,
                 smoothnessScore: rep.smoothnessScore,
                 fuelRating: rep.fuelRating,
                 wastedEnergyPct: rep.wastedEnergyPct,
-                peakG: rep.peakG,
-                eventsCount: rep.counts,
-                keyEventsTimeline: rep.events.slice(0, 20)
+                eventsCount: rep.counts
               })}`
             ].join("\n\n");
 
         try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
           const resp = await fetch(url, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -2939,7 +3518,7 @@
               contents: [{ parts: [{ text: prompt }] }],
               generationConfig: {
                 temperature: 0.55,
-                maxOutputTokens: 700
+                maxOutputTokens: 750
               }
             })
           });
@@ -2965,6 +3544,58 @@
         }
       }
 
+      function renderReportSpeedBuckets(rep) {
+        const tr = rep.traffic;
+        el.repUnder30Badge.textContent = `<30: ${tr.under30Pct}% (${formatShortMinSec(tr.under30Sec)})`;
+
+        el.repSpeedBucketsList.innerHTML = SPEED_TIERS.map((tier, idx) => {
+          const sec = tr.tierSeconds[idx] || 0;
+          const pct = tr.tierPcts[idx] || 0;
+          const title = state.lang === "en" ? tier.en : tier.zh;
+          return `
+            <div class="bucket-row">
+              <div class="bucket-row-top">
+                <span class="bucket-name">
+                  <span class="legend-dot" style="background:${tier.color};"></span>
+                  <span>${escapeHtml(title)}</span>
+                </span>
+                <span class="bucket-meta tabular">${formatShortMinSec(sec)} · <strong>${pct}%</strong></span>
+              </div>
+              <div class="bucket-track">
+                <div class="bucket-fill" style="width:${Math.min(100, pct)}%; background:${tier.color};"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderReportSegments(rep) {
+        const L = t();
+        const segs = rep.segments || [];
+        el.repSegCountBadge.textContent = L.repSegCount(segs.length);
+
+        if (!segs.length) {
+          el.repSegmentsList.innerHTML = `<div class="ios-row-desc">${state.lang === "en" ? "Trip too short for leg segmentation." : "行程较短，暂无有效分段记录。"}</div>`;
+          return;
+        }
+
+        el.repSegmentsList.innerHTML = segs.map((seg) => {
+          const tMeta = getTrafficBadgeMeta(seg.conditionKey);
+          return `
+            <div class="segment-item">
+              <div class="segment-left">
+                <div class="segment-title">${escapeHtml(L.segItemTitle(seg.index, seg.reason))}</div>
+                <div class="segment-sub tabular">${escapeHtml(L.segItemMeta(seg.durationFormatted, seg.distanceKm.toFixed(2), seg.harshEvents))}</div>
+              </div>
+              <div class="segment-right">
+                <span class="segment-speed tabular">${seg.avgSpeedKmh} <span style="font-size:11px;font-weight:500;color:var(--label-secondary);">km/h</span></span>
+                <span class="badge ${tMeta.cls}" style="font-size:10px;padding:2px 7px;">${escapeHtml(tMeta.label)}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
       function openSheet(sheetEl) {
         const panel = sheetEl.querySelector(".sheet-panel");
         if (panel) panel.scrollTop = 0;
@@ -2980,22 +3611,31 @@
       function openReportModal(rep) {
         const L = t();
         const fuel = getFuelInfo(rep.smoothnessScore);
+        const tMeta = getTrafficBadgeMeta(rep.traffic.conditionKey);
+
         el.repScore.textContent = `${rep.smoothnessScore}`;
         el.repScore.style.color = fuel.color;
         el.repFuelBadge.textContent = fuel.label;
         el.repFuelBadge.className = `badge ${fuel.cls}`;
+        el.repTrafficBadge.textContent = tMeta.label;
+        el.repTrafficBadge.className = `badge ${tMeta.cls}`;
 
         el.repDuration.textContent = rep.durationFormatted;
         el.repDistance.textContent = `${rep.distanceKm.toFixed(2)} km`;
         el.repSpeeds.innerHTML = `${Math.round(rep.avgSpeedKmh)} / ${Math.round(rep.maxSpeedKmh)} <span style="font-size:12px;color:var(--label-secondary)">km/h</span>`;
-        el.repWaste.textContent = `${rep.wastedEnergyPct}%`;
-        el.repBumps.textContent = L.repBumps(rep.counts.bump);
+        el.repMovingAvg.textContent = L.repMovingAvg(Math.round(rep.movingAvgSpeedKmh));
+
+        el.repJamSummary.textContent = `${formatShortMinSec(rep.traffic.under30Sec)} / ${Math.round(rep.traffic.under60Pct)}%`;
+        el.repWasteSub.textContent = L.repWasteSub(rep.wastedEnergyPct, rep.counts.bump);
 
         el.repAccel.textContent = String(rep.counts.accel);
         el.repBrake.textContent = String(rep.counts.brake);
         el.repTurn.textContent = String(rep.counts.turn);
         el.repHesitate.textContent = String(rep.counts.hesitate);
         el.repSampleCount.textContent = L.samplePoints(rep.scatterPoints.length);
+
+        renderReportSpeedBuckets(rep);
+        renderReportSegments(rep);
 
         openSheet(el.reportSheet);
         requestAnimationFrame(() => drawReportScatter(rep.scatterPoints));
@@ -3049,6 +3689,15 @@
         } else {
           stopTrip();
         }
+      });
+
+      el.splitSegmentBtn.addEventListener("click", () => {
+        if (state.phase !== "RECORDING") return;
+        const nowMs = Date.now();
+        integrateSpeedBuckets(nowMs);
+        const finishedIndex = state.activeSegment ? state.activeSegment.index : state.segments.length + 1;
+        commitActiveSegment(nowMs, "manual");
+        showToast(t().toastSegSplit(finishedIndex));
       });
 
       el.openLastReportBtn.addEventListener("click", () => {
